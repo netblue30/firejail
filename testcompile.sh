@@ -121,3 +121,7 @@ make distclean
 echo "*******************************************"
 echo "All fine!!!" >> "$result"
 cat "$result"
+echo "*******************************************"
+echo
+
+grep -a TESTING "$result" && ! grep -a -q "TESTING ERROR" "$result"

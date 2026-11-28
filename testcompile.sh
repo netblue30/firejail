@@ -38,7 +38,7 @@ testmake() {
 
 	(
 		set -x
-		make -j "$(nproc)" "$@"
+		make -j "$(nproc)" -Orecurse "$@"
 	) 2>&1 | tee -a "$output"
 
 	errors="$(grep -E -c -i 'error:' "$output")"

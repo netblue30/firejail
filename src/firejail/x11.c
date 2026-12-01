@@ -38,6 +38,24 @@
 #define O_PATH 010000000
 #endif
 
+static char *extract_setting(int argc, char **argv, const char *argument) {
+	int i;
+	int len = strlen(argument);
+
+	for (i = 1; i < argc; i++) {
+		if (strncmp(argv[i], argument, len) == 0) {
+			return argv[i] + len;
+		}
+
+		// detect end of firejail params
+		if (strcmp(argv[i], "--") == 0)
+			break;
+		if (strncmp(argv[i], "--", 2) != 0)
+			break;
+	}
+
+	return NULL;
+}
 
 // Parse the DISPLAY environment variable and return a display number.
 // Returns -1 if DISPLAY is not set, or is set to anything other than :ddd.
@@ -418,26 +436,6 @@ void x11_start_xvfb(int argc, char **argv) {
 	exit(0);
 }
 #endif
-
-static char *extract_setting(int argc, char **argv, const char *argument) {
-	int i;
-	int len = strlen(argument);
-
-	for (i = 1; i < argc; i++) {
-		if (strncmp(argv[i], argument, len) == 0) {
-			return argv[i] + len;
-		}
-
-		// detect end of firejail params
-		if (strcmp(argv[i], "--") == 0)
-			break;
-		if (strncmp(argv[i], "--", 2) != 0)
-			break;
-	}
-
-	return NULL;
-}
-
 
 //$ Xephyr -ac -br -noreset -screen 800x600 :22 &
 //$ DISPLAY=:22 firejail --net=eth0 --blacklist=/tmp/.X11-unix/x0 firefox

@@ -81,4 +81,7 @@ warn
 whitelist
 whitelist-ro
 x11
+xephyr-extra-params
 xephyr-screen
+xvfb-extra-params
+xvfb-screen

@@ -381,6 +381,8 @@ codespell:
 .PHONY: print-env
 print-env:
 	./ci/printenv.sh
+	@echo
+	$(CC) --version | head -n 1 || true
 
 .PHONY: installcheck
 installcheck: config.mk

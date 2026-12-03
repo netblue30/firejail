@@ -64,14 +64,14 @@ jobs:
         allowed-endpoints: >
           github.com:443
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: >
         ./configure
         --prefix=/usr --enable-fatal-warnings
         --disable-apparmor --disable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: make
       run: make -j "$(nproc)" -Orecurse
     - name: make install

@@ -41,10 +41,10 @@ jobs:
           github.com:443
 
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: ./configure || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - run: python3 --version
 
     - name: sort profiles

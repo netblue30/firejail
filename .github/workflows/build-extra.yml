@@ -61,14 +61,14 @@ jobs:
       run: >
         sudo apt-get install -qy
         gcc-12 libapparmor-dev libselinux1-dev
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: >
         ./configure CC=gcc-12
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: make
       run: make -j "$(nproc)" -Orecurse
     - name: make install
@@ -98,14 +98,14 @@ jobs:
       run: >
         sudo apt-get install -qy
         libapparmor-dev libselinux1-dev
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: >
         ./configure CC=clang-18
         --prefix=/usr --enable-fatal-warnings
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: make
       run: make -j "$(nproc)" -Orecurse
     - name: make install

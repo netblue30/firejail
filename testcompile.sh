@@ -15,7 +15,7 @@ testconfigure() {
 	msg="$1"
 	shift
 
-	printf '%s...' "$msg" >> "$result"
+	printf 'TESTING: %s...' "$msg" >> "$result"
 	make distclean
 
 	(

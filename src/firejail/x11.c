@@ -38,6 +38,7 @@
 #define O_PATH 010000000
 #endif
 
+#ifdef HAVE_X11
 static char *extract_setting(int argc, char **argv, const char *argument) {
 	int i;
 	int len = strlen(argument);
@@ -56,6 +57,7 @@ static char *extract_setting(int argc, char **argv, const char *argument) {
 
 	return NULL;
 }
+#endif
 
 // check for X11 abstract sockets
 static int x11_abstract_sockets_present(void) {

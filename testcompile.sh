@@ -79,11 +79,8 @@ msg='disable X11 support'
 testconfigure "$msg" --enable-fatal-warnings --disable-x11 &&
 testmake "$msg"
 
-# TODO: Warning on gcc 15/16 on ubuntu-26.04:
-#
-#     ../../src/firejail/x11.c:41:14: error: ‘extract_setting’ defined but not used [-Werror=unused-function]
 msg='enable X11 legacy support'
-testconfigure "$msg" --enable-x11-legacy &&
+testconfigure "$msg" --enable-fatal-warnings --enable-x11-legacy &&
 testmake "$msg"
 
 msg='enable selinux'

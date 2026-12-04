@@ -20,6 +20,7 @@ on:
       - config.sh.in
       - configure
       - configure.ac
+      - testcompile.sh
   pull_request:
     paths:
       - 'm4/**'
@@ -34,6 +35,7 @@ on:
       - config.sh.in
       - configure
       - configure.ac
+      - testcompile.sh
 
 permissions:  # added using https://github.com/step-security/secure-workflows
   contents: read
@@ -112,3 +114,35 @@ jobs:
       run: sudo make install
     - name: make installcheck
       run: make installcheck
+
+  testcompile:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+      with:
+        egress-policy: block
+        allowed-endpoints: >
+          azure.archive.ubuntu.com:80
+          github.com:443
+          packages.microsoft.com:443
+          ppa.launchpadcontent.net:443
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
+    - name: update package information
+      run: sudo apt-get update -qy
+    - name: install dependencies
+      run: >
+        sudo apt-get install -qy
+        libapparmor-dev libselinux1-dev
+    - name: configure
+      run: >
+        ./configure
+        --prefix=/usr --enable-fatal-warnings
+        || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
+    - name: testcompile
+      run: ./testcompile.sh

@@ -91,12 +91,14 @@ void check_output(int argc, char **argv) {
 		errExit("pipe");
 	}
 
+	int tmp;
 	pid_t pid = fork();
 	if (pid == -1) {
 		errExit("fork");
 	} else if (pid == 0) {
 		/* child */
-		if (dup2(pipefd[0], STDIN_FILENO) == -1) {
+		tmp = dup2(pipefd[0], STDIN_FILENO);
+		if (tmp == -1) {
 			errExit("dup2");
 		}
 		close(pipefd[1]);
@@ -117,10 +119,12 @@ void check_output(int argc, char **argv) {
 	}
 
 	/* parent */
-	if (dup2(pipefd[1], STDOUT_FILENO) == -1) {
+	tmp = dup2(pipefd[1], STDOUT_FILENO);
+	if (tmp  == -1) {
 		errExit("dup2");
 	}
-	if (enable_stderr && dup2(STDOUT_FILENO, STDERR_FILENO) == -1) {
+	tmp = dup2(STDOUT_FILENO, STDERR_FILENO);
+	if (enable_stderr && tmp == -1) {
 		errExit("dup2");
 	}
 	close(pipefd[0]);

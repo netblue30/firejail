@@ -272,7 +272,10 @@ openSUSE and derivatives), install the AppArmor development libraries and
 pkg-config and use the `--enable-apparmor` ./configure option:
 
 ```sh
+# Debian/Ubuntu
 sudo apt-get install git build-essential libapparmor-dev pkg-config gawk
+# openSUSE
+sudo zypper install git gcc make libapparmor-devel pkg-config gawk
 ```
 
 To build with SELinux support (which is usually used on Fedora, RHEL and

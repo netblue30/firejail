@@ -3360,6 +3360,8 @@ X11 abstract Unix domain socket.
 Xephyr is developed by Xorg project.
 On Debian platforms it is installed with the command \fBsudo apt-get install
 xserver-xephyr\fR.
+On openSUSE platforms it is installed with the command \fBsudo zypper install
+xorg\-x11\-server\-extra\fR.
 This feature is not available when running as root.
 .br
 
@@ -3416,6 +3418,8 @@ Xvfb is mainly used for remote access and software testing on headless servers.
 .br
 On Debian platforms Xvfb is installed with the command \fBsudo apt\-get install
 xvfb\fR.
+On openSUSE platforms Xvfb is installed with the command \fBsudo zypper install
+xorg\-x11\-server\-Xvfb\fR.
 This feature is not available when running as root.
 .br
 

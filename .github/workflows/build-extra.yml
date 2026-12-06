@@ -42,7 +42,7 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   build-gcc:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
@@ -79,7 +79,7 @@ jobs:
       run: make installcheck
 
   build-clang:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
@@ -102,7 +102,7 @@ jobs:
         libapparmor-dev libselinux1-dev
     - name: configure
       run: >
-        ./configure CC=clang-18
+        ./configure CC=clang-22
         --prefix=/usr --enable-fatal-warnings
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)

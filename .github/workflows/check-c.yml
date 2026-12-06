@@ -42,7 +42,7 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   scan-build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
@@ -64,20 +64,20 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        clang-tools-18 libapparmor-dev libselinux1-dev
+        clang-tools-22 libapparmor-dev libselinux1-dev
     - name: configure
       run: >
-        ./configure CC=clang-18
+        ./configure CC=clang-22
         --prefix=/usr --enable-fatal-warnings
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
     - name: print env
       run: make print-env
     - name: scan-build
-      run: scan-build-18 make -j "$(nproc)" -Orecurse
+      run: scan-build-22 make -j "$(nproc)" -Orecurse
 
   cppcheck:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner

@@ -18,6 +18,11 @@ RM ?= rm -f
 
 MAN_TARGET = man
 
+APPARMOR_DIR = etc/apparmor/3
+ifdef $(HAVE_APPARMOR4)
+APPARMOR_DIR = etc/apparmor/4
+endif
+
 ifneq ($(HAVE_CONTRIB_INSTALL),no)
 CONTRIB_TARGET = contrib
 endif
@@ -256,19 +261,19 @@ endif
 ifeq ($(HAVE_APPARMOR),-DHAVE_APPARMOR)
 	# install apparmor profiles
 	$(INSTALL) -m 0755 -d $(DESTDIR)$(sysconfdir)/apparmor.d
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d etc/apparmor/4/firejail-default
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d etc/apparmor/4/usr.lib.firejail.fnettrace
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d etc/apparmor/4/usr.lib.firejail.fnettrace-dns
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d etc/apparmor/4/usr.lib.firejail.fnettrace-icmp
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d etc/apparmor/4/usr.lib.firejail.fnettrace-sni
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d $(APPARMOR_DIR)/firejail-default
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d $(APPARMOR_DIR)/usr.lib.firejail.fnettrace
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d $(APPARMOR_DIR)/usr.lib.firejail.fnettrace-dns
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d $(APPARMOR_DIR)/usr.lib.firejail.fnettrace-icmp
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d $(APPARMOR_DIR)/usr.lib.firejail.fnettrace-sni
 	# install apparmor profile customization file
 	$(INSTALL) -m 0755 -d $(DESTDIR)$(sysconfdir)/apparmor.d/local
 	sh -c "if [ ! -f $(DESTDIR)$(sysconfdir)/apparmor.d/local/firejail-default ]; then \
-		$(INSTALL) -m 0644 etc/apparmor/4/firejail-local $(DESTDIR)$(sysconfdir)/apparmor.d/local/firejail-default; \
+		$(INSTALL) -m 0644 $(APPARMOR_DIR)/firejail-local $(DESTDIR)$(sysconfdir)/apparmor.d/local/firejail-default; \
 	fi"
 	# install apparmor base abstraction drop-in
 	$(INSTALL) -m 0755 -d $(DESTDIR)$(sysconfdir)/apparmor.d/abstractions/base.d
-	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d/abstractions/base.d etc/apparmor/4/firejail-base
+	$(INSTALL) -m 0644 -t $(DESTDIR)$(sysconfdir)/apparmor.d/abstractions/base.d $(APPARMOR_DIR)/firejail-base
 endif
 	# man pages
 	$(INSTALL) -m 0755 -d $(DESTDIR)$(mandir)/man1

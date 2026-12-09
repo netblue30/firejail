@@ -65,10 +65,10 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev
+        gcc-16 libapparmor-dev libselinux1-dev
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-16
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)

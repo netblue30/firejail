@@ -492,7 +492,7 @@ void reject_cntrl_chars(const char *fname) {
 //        itself.
 #ifndef METACHARS
 // All metachars except for ignored chars and chars in other groups.
-#define METACHARS "!\"#$%&',;<>\\^`{|}"
+#define METACHARS "!\"#$%&,;<>\\^`{|}"
 #endif
 #ifndef GLOBCHARS
 #define GLOBCHARS "*?[]"

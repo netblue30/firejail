@@ -1791,10 +1791,16 @@ int main(int argc, char **argv, char **envp) {
 					exit(1);
 				}
 				if (cfg.etc_private_keep) {
-					if ( asprintf(&cfg.etc_private_keep, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0 )
+					char *tmp = NULL;
+					if ( asprintf(&tmp, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0 )
 						errExit("asprintf");
-				} else
-					cfg.etc_private_keep = argv[i] + 14;
+					free(cfg.etc_private_keep);
+					cfg.etc_private_keep = tmp;
+				} else {
+					cfg.etc_private_keep = strdup(argv[i] + 14);
+					if (!cfg.etc_private_keep)
+						errExit("strdup");
+				}
 				arg_private_etc = 1;
 			}
 			else

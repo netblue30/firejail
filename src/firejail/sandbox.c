@@ -1012,7 +1012,9 @@ int sandbox(void* sandbox_arg) {
 			 * 3. mount RUN_ETC_DIR at /etc
 			 */
 			timetrace_start();
-			cfg.etc_private_keep = fs_etc_build(cfg.etc_private_keep);
+			char *etc_keep = cfg.etc_private_keep;
+			cfg.etc_private_keep = fs_etc_build(etc_keep);
+			free(etc_keep);
 			fs_private_dir_copy("/etc", RUN_ETC_DIR, cfg.etc_private_keep);
 
 			if (umount2("/etc/group", MNT_DETACH) == -1)

@@ -30,7 +30,7 @@ jobs:
   profile-checks:
     # Skip PR events for in-repo branches to prevent duplicated runs from push
     # events; see https://github.com/orgs/community/discussions/26940
-    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository)"
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     runs-on: ubuntu-latest
     timeout-minutes: 5
 

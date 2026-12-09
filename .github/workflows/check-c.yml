@@ -44,7 +44,7 @@ jobs:
   scan-build:
     # Skip PR events for in-repo branches to prevent duplicated runs from push
     # events; see https://github.com/orgs/community/discussions/26940
-    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository)"
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -82,7 +82,7 @@ jobs:
   cppcheck:
     # Skip PR events for in-repo branches to prevent duplicated runs from push
     # events; see https://github.com/orgs/community/discussions/26940
-    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository)"
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -115,7 +115,7 @@ jobs:
   codeql-cpp:
     # Skip PR events for in-repo branches to prevent duplicated runs from push
     # events; see https://github.com/orgs/community/discussions/26940
-    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository)"
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     permissions:
       actions: read
       contents: read

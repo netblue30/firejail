@@ -91,6 +91,9 @@ static void usage(void) {
 
 
 int main(int argc, char **argv) {
+	assert(argc > 0);
+	assert(argv);
+
 	int i;
 #ifdef DEBUG
 	printf("%s:%d: %s\n", __FILE__, __LINE__, __func__);
@@ -153,6 +156,7 @@ int main(int argc, char **argv) {
 	if (child == 0) {
 		// kill the target if the parent dies
 		prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0);
+		assert(arglist[0]);
 		execvp(arglist[0], arglist);
 
 		// execvp only returns on failure

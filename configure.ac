@@ -70,7 +70,9 @@ AS_IF([test "x$enable_sanitizer" != "xno" ], [
 ])
 
 HAVE_APPARMOR=""
+HAVE_APPARMOR4=""
 AC_SUBST([HAVE_APPARMOR])
+AC_SUBST([HAVE_APPARMOR4])
 AC_ARG_ENABLE([apparmor],
     [AS_HELP_STRING([--enable-apparmor], [enable apparmor])])
 AS_IF([test "x$enable_apparmor" = "xyes"], [
@@ -78,6 +80,9 @@ AS_IF([test "x$enable_apparmor" = "xyes"], [
 	PKG_CHECK_MODULES([AA], [libapparmor], [
 		EXTRA_CFLAGS="$EXTRA_CFLAGS $AA_CFLAGS"
 		LIBS="$LIBS $AA_LIBS"
+	])
+	PKG_CHECK_MODULES([AA], [libapparmor >= 4], [
+		HAVE_APPARMOR4="-DHAVE_APPARMOR4"
 	])
 ])
 

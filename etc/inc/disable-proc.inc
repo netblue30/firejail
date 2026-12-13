@@ -28,8 +28,8 @@ blacklist /proc/ioports
 blacklist /proc/irq
 blacklist /proc/kallsyms
 blacklist /proc/kcore
-blacklist /proc/keys
 blacklist /proc/key-users
+blacklist /proc/keys
 blacklist /proc/kmsg
 blacklist /proc/kpagecgroup
 blacklist /proc/kpagecount

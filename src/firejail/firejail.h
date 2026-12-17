@@ -179,6 +179,7 @@ typedef struct config_t {
 	char *bin_private_keep;	// keep list for private bin directory
 	char *lib_private_keep;	// keep list for private bin directory
 	char *cwd;		// current working directory
+	char *orig_cwd;		// working directory firejail was started in, used by ${CWD}
 
 	// networking
 	char *name;		// sandbox name

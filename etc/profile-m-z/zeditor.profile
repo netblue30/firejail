@@ -15,6 +15,7 @@ include allow-common-devel.inc
 
 include disable-common.inc
 include disable-programs.inc
+include disable-xdg.inc
 
 include whitelist-runuser-common.inc
 

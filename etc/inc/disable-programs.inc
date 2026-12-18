@@ -614,6 +614,7 @@ blacklist ${HOME}/.config/nemo
 blacklist ${HOME}/.config/neochat.notifyrc
 blacklist ${HOME}/.config/neochatrc
 blacklist ${HOME}/.config/neomutt
+blacklist ${HOME}/.config/neovide
 blacklist ${HOME}/.config/netsurf
 blacklist ${HOME}/.config/newsbeuter
 blacklist ${HOME}/.config/newsboat
@@ -1080,6 +1081,7 @@ blacklist ${HOME}/.local/share/nautilus
 blacklist ${HOME}/.local/share/nautilus-python
 blacklist ${HOME}/.local/share/nemo
 blacklist ${HOME}/.local/share/nemo-python
+blacklist ${HOME}/.local/share/neovide
 blacklist ${HOME}/.local/share/news-flash
 blacklist ${HOME}/.local/share/newsbeuter
 blacklist ${HOME}/.local/share/newsboat

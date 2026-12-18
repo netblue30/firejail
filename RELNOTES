@@ -6,6 +6,7 @@ firejail (0.9.83) baseline; urgency=low
   * feature: add missing xephyr-extra-params profile command (#7314)
   * feature: add xvfb-extra-params / xvfb-screen profile commands (#7315 #7322)
   * feature: add --enable-ip-dhcp to enable --ip=dhcp (#7321)
+  * feature: add ${PWD} macro for the current working directory (#5713 #7346)
   * modif: use semicolons to split fields in seccomp list message (#7294)
   * modif: allow `userns` in firejail-default apparmor profile - `userns` is
     needed for certain programs on apparmor >= 4 but is unsupported in earlier

@@ -287,6 +287,17 @@ blacklist /usr/bin/gcc*
 blacklist ${PATH}/ifconfig
 .br
 blacklist ${HOME}/.ssh
+.br
+
+.br
+Path macros: ${HOME} (or ~) is expanded to the user home directory, ${CFG} to
+the system configuration directory (/etc/firejail), ${RUNUSER} to
+/run/user/<UID>, and ${PWD} to the directory firejail was started from
+(not affected by \fBprivate\-cwd\fR).
+The XDG user directory macros ${DESKTOP}, ${DOCUMENTS}, ${DOWNLOADS},
+${MUSIC}, ${PICTURES}, ${PROJECTS}, ${PUBLICSHARE}, ${TEMPLATES} and ${VIDEOS}
+are also supported.
+A macro is only expanded at the beginning of a path.
 
 .TP
 \fBbind directory1,directory2
@@ -461,6 +472,14 @@ persistent, everything else in the same top directory is discarded when the sand
 The top directory can be most directories in /, but there are some special cases.
 The /proc and /sys top directories aren't allowed, but /sys/module is allowed.
 Also /run/user/$UID, $HOME and all directories in /usr are treated as a top directory.
+.br
+
+.br
+To whitelist the directory firejail was started from, use the ${PWD} macro:
+.br
+
+.br
+whitelist ${PWD}
 .br
 
 .br

@@ -261,9 +261,9 @@ char *expand_macros(const char *path) {
 			errExit("asprintf");
 		goto out;
 	}
-	else if (strncmp(path, "${CWD}", 6) == 0) {
+	else if (strncmp(path, "${PWD}", 6) == 0) {
 		if (!cfg.orig_cwd) {
-			fprintf(stderr, "Error: cannot expand ${CWD}: the current working directory is not available\n");
+			fprintf(stderr, "Error: cannot expand ${PWD}: the current working directory is not available\n");
 			exit(1);
 		}
 		// avoid a double slash when the working directory is /
@@ -302,7 +302,7 @@ void invalid_filename(const char *fname, int globbing) {
 		ptr = fname + 7;
 	else if (strncmp(ptr, "${RUNUSER}", 10) == 0)
 		ptr = fname + 10;
-	else if (strncmp(ptr, "${CWD}", 6) == 0)
+	else if (strncmp(ptr, "${PWD}", 6) == 0)
 		ptr = fname + 6;
 	else {
 		int id = macro_id(fname);

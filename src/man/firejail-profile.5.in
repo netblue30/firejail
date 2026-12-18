@@ -292,7 +292,7 @@ blacklist ${HOME}/.ssh
 .br
 Path macros: ${HOME} (or ~) is expanded to the user home directory, ${CFG} to
 the system configuration directory (/etc/firejail), ${RUNUSER} to
-/run/user/<UID>, and ${CWD} to the directory firejail was started from
+/run/user/<UID>, and ${PWD} to the directory firejail was started from
 (not affected by \fBprivate\-cwd\fR).
 The XDG user directory macros ${DESKTOP}, ${DOCUMENTS}, ${DOWNLOADS},
 ${MUSIC}, ${PICTURES}, ${PROJECTS}, ${PUBLICSHARE}, ${TEMPLATES} and ${VIDEOS}
@@ -475,11 +475,11 @@ Also /run/user/$UID, $HOME and all directories in /usr are treated as a top dire
 .br
 
 .br
-To whitelist the directory firejail was started from, use the ${CWD} macro:
+To whitelist the directory firejail was started from, use the ${PWD} macro:
 .br
 
 .br
-whitelist ${CWD}
+whitelist ${PWD}
 .br
 
 .br

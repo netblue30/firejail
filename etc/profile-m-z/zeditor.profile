@@ -36,9 +36,11 @@ seccomp
 private-dev
 private-tmp
 
-# Add the next line to your zeditor.local to disable the session bus (this may
-# break the file chooser, opening links and storing credentials in the keyring).
-#dbus-user none
+dbus-user filter
+# Needed for the file chooser
+dbus-user.talk org.freedesktop.portal.Desktop
+# Needed for storing credentials
+dbus-user.talk org.freedesktop.secrets
 dbus-system none
 
 restrict-namespaces

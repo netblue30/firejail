@@ -627,8 +627,21 @@ Blacklist /tmp/.X11\-unix directory, ${HOME}/.Xauthority and file specified in $
 Remove DISPLAY and XAUTHORITY environment variables.
 Stop with error message if X11 abstract socket will be accessible in jail.
 .TP
+\fBx11 xephyr
+Enable X11 sandboxing with Xephyr server.
+#ifdef HAVE_X11_LEGACY
+.TP
+\fBx11 xorg
+Enable X11 sandboxing with X11 security extension.
+.TP
+\fBx11 xvfb
+Enable X11 sandboxing with Xvfb server.
+#endif
+.TP
 \fBxephyr\-extra\-params OPTIONS
-Set Xephyr server command extra parameters for x11 command. This command should be included in the profile file before x11 command.
+Set Xephyr server command extra parameters for the "x11 xephyr" command.
+This command should be included in the profile file before the "x11 xephyr"
+command.
 .br
 
 .br
@@ -638,10 +651,12 @@ Example:
 .br
 xephyr\-extra\-params \-grayscale
 .br
-x11
+x11 xephyr
 .TP
 \fBxephyr\-screen WIDTHxHEIGHT
-Set screen size for x11 command. This command should be included in the profile file before x11 command.
+Set screen size for the "x11 xephyr" command.
+This command should be included in the profile file before the "x11 xephyr"
+command.
 .br
 
 .br
@@ -651,8 +666,39 @@ Example:
 .br
 xephyr\-screen 640x480
 .br
-x11
+x11 xephyr
+#ifdef HAVE_X11_LEGACY
+.TP
+\fBxvfb\-extra\-params OPTIONS
+Set Xvfb command extra parameters for the "x11 xvfb" command.
+This command should be included in the profile file before the "x11 xvfb"
+command.
+.br
 
+.br
+Example:
+.br
+
+.br
+xvfb\-extra\-params \-pixdepths 8 24 32
+.br
+x11 xvfb
+.TP
+\fBxvfb\-screen WIDTHxHEIGHTxCOLORDEPTH
+Set screen size for the "x11 xvfb" command.
+This command should be included in the profile file before the "x11 xvfb"
+command.
+.br
+
+.br
+Example:
+.br
+
+.br
+xvfb\-screen 640x480x24
+.br
+x11 xvfb
+#endif
 #endif
 #ifdef HAVE_DBUSPROXY
 .SH DBus filtering
@@ -896,7 +942,7 @@ Example:
 net eth0
 .br
 ip 10.10.20.56
-#if 0
+#ifdef HAVE_IP_DHCP
 .TP
 \fBip dhcp
 Acquire an IP address and default gateway for the last interface defined by a
@@ -948,7 +994,7 @@ Example:
 net eth0
 .br
 ip6 2001:0db8:0:f101::1/64
-#if 0
+#ifdef HAVE_IP_DHCP
 .TP
 \fBip6 dhcp
 Acquire an IPv6 address and default gateway for the last interface defined by a

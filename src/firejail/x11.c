@@ -38,48 +38,26 @@
 #define O_PATH 010000000
 #endif
 
+#ifdef HAVE_X11
+static char *extract_setting(int argc, char **argv, const char *argument) {
+	int i;
+	int len = strlen(argument);
 
-// Parse the DISPLAY environment variable and return a display number.
-// Returns -1 if DISPLAY is not set, or is set to anything other than :ddd.
-int x11_display(void) {
-	const char *display_str = env_get("DISPLAY");
-	char *endp;
-	unsigned long display;
+	for (i = 1; i < argc; i++) {
+		if (strncmp(argv[i], argument, len) == 0) {
+			return argv[i] + len;
+		}
 
-	if (!display_str) {
-		if (arg_debug)
-			fputs("DISPLAY is not set\n", stderr);
-		return -1;
+		// detect end of firejail params
+		if (strcmp(argv[i], "--") == 0)
+			break;
+		if (strncmp(argv[i], "--", 2) != 0)
+			break;
 	}
 
-	if (display_str[0] != ':' || display_str[1] < '0' || display_str[1] > '9') {
-		if (arg_debug)
-			fprintf(stderr, "unsupported DISPLAY form '%s'\n", display_str);
-		return -1;
-	}
-
-	errno = 0;
-	display = strtoul(display_str+1, &endp, 10);
-	// handling DISPLAY=:0 and also :0.0
-	if (endp == display_str+1 || (*endp != '\0' && *endp != '.')) {
-		if (arg_debug)
-			fprintf(stderr, "unsupported DISPLAY form '%s'\n", display_str);
-		return -1;
-	}
-	if (errno || display > (unsigned long)INT_MAX) {
-		if (arg_debug)
-			fprintf(stderr, "display number %s is outside the valid range\n",
-				display_str+1);
-		return -1;
-	}
-
-	if (arg_debug)
-		fprintf(stderr, "DISPLAY=%s parsed as %lu\n", display_str, display);
-
-	__gcov_flush();
-	return (int)display;
+	return NULL;
 }
-
+#endif
 
 // check for X11 abstract sockets
 static int x11_abstract_sockets_present(void) {
@@ -206,6 +184,47 @@ static int random_display_number(void) {
 }
 #endif
 
+// Parse the DISPLAY environment variable and return a display number.
+// Returns -1 if DISPLAY is not set, or is set to anything other than :ddd.
+int x11_display(void) {
+	const char *display_str = env_get("DISPLAY");
+	char *endp;
+	unsigned long display;
+
+	if (!display_str) {
+		if (arg_debug)
+			fputs("DISPLAY is not set\n", stderr);
+		return -1;
+	}
+
+	if (display_str[0] != ':' || display_str[1] < '0' || display_str[1] > '9') {
+		if (arg_debug)
+			fprintf(stderr, "unsupported DISPLAY form '%s'\n", display_str);
+		return -1;
+	}
+
+	errno = 0;
+	display = strtoul(display_str+1, &endp, 10);
+	// handling DISPLAY=:0 and also :0.0
+	if (endp == display_str+1 || (*endp != '\0' && *endp != '.')) {
+		if (arg_debug)
+			fprintf(stderr, "unsupported DISPLAY form '%s'\n", display_str);
+		return -1;
+	}
+	if (errno || display > (unsigned long)INT_MAX) {
+		if (arg_debug)
+			fprintf(stderr, "display number %s is outside the valid range\n",
+				display_str+1);
+		return -1;
+	}
+
+	if (arg_debug)
+		fprintf(stderr, "DISPLAY=%s parsed as %lu\n", display_str, display);
+
+	__gcov_flush();
+	return (int)display;
+}
+
 #ifdef HAVE_X11
 #ifdef HAVE_X11_LEGACY
 void x11_start_xvfb(int argc, char **argv) {
@@ -213,6 +232,16 @@ void x11_start_xvfb(int argc, char **argv) {
 	int i;
 	pid_t jail = 0;
 	pid_t server = 0;
+
+	// default xvfb screen can be overwritten by a --xvfb-screen= command line option
+	char *newscreen = extract_setting(argc, argv, "--xvfb-screen=");
+	if (newscreen)
+		xvfb_screen = newscreen;
+
+	// default xvfb options can be overwritten by a --xvfb-extra-params= command line option
+	char *new_xvfb_extra_params = extract_setting(argc, argv, "--xvfb-extra-params=");
+	if (new_xvfb_extra_params)
+		xvfb_extra_params = new_xvfb_extra_params;
 
 	env_store_name_val("FIREJAIL_X11", "yes", SETENV);
 
@@ -408,26 +437,6 @@ void x11_start_xvfb(int argc, char **argv) {
 	exit(0);
 }
 #endif
-
-static char *extract_setting(int argc, char **argv, const char *argument) {
-	int i;
-	int len = strlen(argument);
-
-	for (i = 1; i < argc; i++) {
-		if (strncmp(argv[i], argument, len) == 0) {
-			return argv[i] + len;
-		}
-
-		// detect end of firejail params
-		if (strcmp(argv[i], "--") == 0)
-			break;
-		if (strncmp(argv[i], "--", 2) != 0)
-			break;
-	}
-
-	return NULL;
-}
-
 
 //$ Xephyr -ac -br -noreset -screen 800x600 :22 &
 //$ DISPLAY=:22 firejail --net=eth0 --blacklist=/tmp/.X11-unix/x0 firefox

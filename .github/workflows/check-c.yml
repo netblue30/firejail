@@ -42,11 +42,14 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   scan-build:
-    runs-on: ubuntu-24.04
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         egress-policy: block
         allowed-endpoints: >
@@ -57,29 +60,34 @@ jobs:
           ppa.launchpadcontent.net:443
           security.ubuntu.com:80
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
     - name: update package information
       run: sudo apt-get update -qy
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        clang-tools-18 libapparmor-dev libselinux1-dev
-    - name: print env
-      run: ./ci/printenv.sh
+        clang-tools-22 libapparmor-dev libselinux1-dev
     - name: configure
       run: >
-        ./configure CC=clang-18
+        ./configure CC=clang-22
         --prefix=/usr --enable-fatal-warnings
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: scan-build
-      run: scan-build-18 make -j "$(nproc)" -Orecurse
+      run: scan-build-22 make -j "$(nproc)" -Orecurse
 
   cppcheck:
-    runs-on: ubuntu-24.04
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         egress-policy: block
         allowed-endpoints: >
@@ -90,6 +98,8 @@ jobs:
           ppa.launchpadcontent.net:443
           security.ubuntu.com:80
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
     - name: update package information
       run: sudo apt-get update -qy
     - name: install dependencies
@@ -103,6 +113,9 @@ jobs:
       run: make cppcheck
 
   codeql-cpp:
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     permissions:
       actions: read
       contents: read
@@ -112,7 +125,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         disable-sudo: true
         egress-policy: block
@@ -126,20 +139,20 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-    - name: print env
-      run: ./ci/printenv.sh
-
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
       with:
         languages: cpp
 
     - name: configure
       run: ./configure || (cat config.log; exit 1)
 
+    - name: print env
+      run: make print-env
+
     - name: make
       run: make -j "$(nproc)" -Orecurse
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934

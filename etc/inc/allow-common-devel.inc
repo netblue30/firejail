@@ -15,8 +15,8 @@ noblacklist ${HOME}/.deno
 
 # Git
 noblacklist ${HOME}/.config/git
-noblacklist ${HOME}/.gitconfig
 noblacklist ${HOME}/.git-credentials
+noblacklist ${HOME}/.gitconfig
 
 # Java
 noblacklist ${HOME}/.ammonite

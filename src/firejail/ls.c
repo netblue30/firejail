@@ -327,7 +327,8 @@ void sandboxfs(int op, pid_t pid, const char *path1, const char *path2) {
 		arg_debug = 0;
 		arg_quiet = 1;
 		// redirection
-		if (dup2(dest, STDOUT_FILENO) == -1)
+		int tmp = dup2(dest, STDOUT_FILENO);
+		if (tmp == -1)
 			errExit("dup2");
 		close(dest);
 		op = SANDBOX_FS_CAT;

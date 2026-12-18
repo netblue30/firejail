@@ -114,11 +114,11 @@ static const char *const usage_str =
 	"    --interface=name - move interface in sandbox.\n"
 	"    --ip=address - set interface IP address.\n"
 	"    --ip=none - no IP address and no default gateway are configured.\n"
-#if 0 // --ip=dhcp disabled in 0.9.81
+#ifdef HAVE_IP_DHCP // --ip=dhcp disabled in 0.9.81
 	"    --ip=dhcp - acquire IP address by running dhclient.\n"
 #endif
 	"    --ip6=address - set interface IPv6 address.\n"
-#if 0 // --ip=dhcp disabled in 0.9.81
+#ifdef HAVE_IP_DHCP // --ip=dhcp disabled in 0.9.81
 	"    --ip6=dhcp - acquire IPv6 address by running dhclient.\n"
 #endif
 	"    --iprange=address,address - configure an IP address in this range.\n"
@@ -279,16 +279,21 @@ static const char *const usage_str =
 	"    --writable-var - /var directory is mounted read-write.\n"
 	"    --writable-var-log - use the real /var/log directory, not a clone.\n"
 #ifdef HAVE_X11
-	"    --x11 - enable X11 sandboxing. The software checks first if\n"
-	"\tXephyr is installed. If this fails, it will attempt to use the\n"
-	"\tX11 security extension.\n"
+	"    --x11 - enable X11 sandboxing using Xephyr.\n"
 	"    --x11=none - disable access to X11 sockets.\n"
 	"    --x11=xephyr - enable Xephyr X11 server. The window size is 800x600.\n"
+#ifdef HAVE_X11_LEGACY
 	"    --x11=xorg - enable X11 security extension.\n"
 	"    --x11=xvfb - enable Xvfb X11 server.\n"
+#endif
 	"    --xephyr-extra-params=OPTIONS - set Xephyr server command extra parameters\n"
 	"\tfor --x11=xephyr.\n"
 	"    --xephyr-screen=WIDTHxHEIGHT - set screen size for --x11=xephyr.\n"
+#ifdef HAVE_X11_LEGACY
+	"    --xvfb-extra-params=OPTIONS - set Xvfb command extra parameters\n"
+	"\tfor --x11=xvfb.\n"
+	"    --xvfb-screen=WIDTHxHEIGHTxCOLORDEPTH - set screen size for --x11=xvfb.\n"
+#endif
 #endif
 	"\n"
 	"Examples:\n"
@@ -301,7 +306,7 @@ static const char *const usage_str =
 	"\tserver setting.\n"
 	"    $ firejail --net=eth0 /usr/bin/firefox\n"
 	"\tstart Firefox in a new network namespace\n"
-	"    $ firejail --x11=xorg /usr/bin/firefox\n"
+	"    $ firejail --x11=xephyr /usr/bin/firefox\n"
 	"\tstart Firefox and sandbox X11\n"
 	"    $ firejail --list\n"
 	"\tlist all running sandboxes\n"

@@ -28,12 +28,15 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   profile-checks:
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         disable-sudo: true
         egress-policy: block
@@ -41,10 +44,10 @@ jobs:
           github.com:443
 
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: ./configure || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - run: python3 --version
 
     - name: sort profiles

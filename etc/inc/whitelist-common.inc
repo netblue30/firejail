@@ -60,8 +60,9 @@ whitelist ${HOME}/.themes
 # qt/kde
 whitelist ${HOME}/.cache/kioexec/krun
 whitelist ${HOME}/.config/Kvantum
-whitelist ${HOME}/.config/Trolltech.conf
 whitelist ${HOME}/.config/QtProject.conf
+whitelist ${HOME}/.config/Trolltech.conf
+whitelist ${HOME}/.config/breezerc
 whitelist ${HOME}/.config/kdeglobals
 whitelist ${HOME}/.config/kio_httprc
 whitelist ${HOME}/.config/kioslaverc
@@ -82,6 +83,7 @@ whitelist ${HOME}/.kde4/share/config/kioslaverc
 whitelist ${HOME}/.kde4/share/config/ksslcablacklist
 whitelist ${HOME}/.kde4/share/config/oxygenrc
 whitelist ${HOME}/.kde4/share/icons
+whitelist ${HOME}/.local/share/color-schemes
 whitelist ${HOME}/.local/share/qt5ct
 whitelist ${HOME}/.local/share/qt6ct
 

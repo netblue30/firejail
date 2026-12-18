@@ -20,6 +20,7 @@ on:
       - config.sh.in
       - configure
       - configure.ac
+      - testcompile.sh
   pull_request:
     paths:
       - 'm4/**'
@@ -34,17 +35,21 @@ on:
       - config.sh.in
       - configure
       - configure.ac
+      - testcompile.sh
 
 permissions:  # added using https://github.com/step-security/secure-workflows
   contents: read
 
 jobs:
   build-gcc:
-    runs-on: ubuntu-22.04
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         egress-policy: block
         allowed-endpoints: >
@@ -53,20 +58,22 @@ jobs:
           packages.microsoft.com:443
           ppa.launchpadcontent.net:443
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
     - name: update package information
       run: sudo apt-get update -qy
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev
-    - name: print env
-      run: ./ci/printenv.sh
+        gcc-16 libapparmor-dev libselinux1-dev
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-16
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: make
       run: make -j "$(nproc)" -Orecurse
     - name: make install
@@ -75,11 +82,14 @@ jobs:
       run: make installcheck
 
   build-clang:
-    runs-on: ubuntu-24.04
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         egress-policy: block
         allowed-endpoints: >
@@ -88,23 +98,60 @@ jobs:
           packages.microsoft.com:443
           ppa.launchpadcontent.net:443
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
     - name: update package information
       run: sudo apt-get update -qy
     - name: install dependencies
       run: >
         sudo apt-get install -qy
         libapparmor-dev libselinux1-dev
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: >
-        ./configure CC=clang-18
+        ./configure CC=clang-22
         --prefix=/usr --enable-fatal-warnings
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - name: make
       run: make -j "$(nproc)" -Orecurse
     - name: make install
       run: sudo make install
     - name: make installcheck
       run: make installcheck
+
+  testcompile:
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+    - name: Harden Runner
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+      with:
+        egress-policy: block
+        allowed-endpoints: >
+          azure.archive.ubuntu.com:80
+          github.com:443
+          packages.microsoft.com:443
+          ppa.launchpadcontent.net:443
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
+    - name: update package information
+      run: sudo apt-get update -qy
+    - name: install dependencies
+      run: >
+        sudo apt-get install -qy
+        libapparmor-dev libselinux1-dev
+    - name: configure
+      run: >
+        ./configure
+        --prefix=/usr --enable-fatal-warnings
+        || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
+    - name: testcompile
+      run: ./testcompile.sh

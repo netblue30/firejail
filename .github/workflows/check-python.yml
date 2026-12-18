@@ -22,6 +22,9 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   codeql-python:
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
     permissions:
       actions: read
       contents: read
@@ -31,7 +34,7 @@ jobs:
 
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         disable-sudo: true
         egress-policy: block
@@ -48,13 +51,13 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
     - name: print env
-      run: ./ci/printenv.sh
+      run: make print-env
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
       with:
         languages: python
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934

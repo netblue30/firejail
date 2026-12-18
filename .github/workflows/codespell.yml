@@ -20,11 +20,14 @@ permissions:  # added using https://github.com/step-security/secure-workflows
 
 jobs:
   codespell:
-    runs-on: ubuntu-24.04
+    # Skip PR events for in-repo branches to prevent duplicated runs from push
+    # events; see https://github.com/orgs/community/discussions/26940
+    if: "!(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name == github.repository))"
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
       with:
         egress-policy: block
         allowed-endpoints: >
@@ -35,14 +38,16 @@ jobs:
           ppa.launchpadcontent.net:443
           security.ubuntu.com:80
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: fix apt mirrors
+      run: ./ci/fix-apt-mirrors.sh
     - name: update package information
       run: sudo apt-get update -qy
     - name: install dependencies
       run: sudo apt-get install -qy codespell
-    - name: print env
-      run: ./ci/printenv.sh
     - name: configure
       run: ./configure || (cat config.log; exit 1)
+    - name: print env
+      run: make print-env
     - run: codespell --version
     - name: codespell
       run: make codespell

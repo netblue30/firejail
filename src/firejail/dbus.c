@@ -308,7 +308,8 @@ void dbus_proxy_start(void) {
 			if (output_fd < 0)
 				errExit("creat");
 			if (output_fd != STDOUT_FILENO) {
-				if (dup2(output_fd, STDOUT_FILENO) != STDOUT_FILENO)
+				int tmp = dup2(output_fd, STDOUT_FILENO);
+				if (tmp != STDOUT_FILENO)
 					errExit("dup2");
 				close(output_fd);
 			}

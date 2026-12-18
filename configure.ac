@@ -12,7 +12,7 @@
 #
 
 AC_PREREQ([2.68])
-AC_INIT([firejail], [0.9.82], [https://github.com/netblue30/firejail/issues],
+AC_INIT([firejail], [0.9.82.2], [https://github.com/netblue30/firejail/issues],
     [], [https://firejail.wordpress.com])
 
 AC_CONFIG_SRCDIR([src/firejail/main.c])
@@ -70,7 +70,9 @@ AS_IF([test "x$enable_sanitizer" != "xno" ], [
 ])
 
 HAVE_APPARMOR=""
+HAVE_APPARMOR4=""
 AC_SUBST([HAVE_APPARMOR])
+AC_SUBST([HAVE_APPARMOR4])
 AC_ARG_ENABLE([apparmor],
     [AS_HELP_STRING([--enable-apparmor], [enable apparmor])])
 AS_IF([test "x$enable_apparmor" = "xyes"], [
@@ -78,6 +80,9 @@ AS_IF([test "x$enable_apparmor" = "xyes"], [
 	PKG_CHECK_MODULES([AA], [libapparmor], [
 		EXTRA_CFLAGS="$EXTRA_CFLAGS $AA_CFLAGS"
 		LIBS="$LIBS $AA_LIBS"
+	])
+	PKG_CHECK_MODULES([AA], [libapparmor >= 4], [
+		HAVE_APPARMOR4="-DHAVE_APPARMOR4"
 	])
 ])
 
@@ -88,6 +93,14 @@ AC_ARG_ENABLE([selinux],
 AS_IF([test "x$enable_selinux" = "xyes"], [
 	HAVE_SELINUX="-DHAVE_SELINUX"
 	LIBS="$LIBS -lselinux"
+])
+
+HAVE_IP_DHCP=""
+AC_SUBST([HAVE_IP_DHCP])
+AC_ARG_ENABLE([ip-dhcp],
+    [AS_HELP_STRING([--enable-ip-dhcp], [enable --ip=dhcp])])
+AS_IF([test "x$enable_ip_dhcp" = "xyes"], [
+	HAVE_IP_DHCP="-DHAVE_IP_DHCP"
 ])
 
 HAVE_LANDLOCK=""
@@ -156,8 +169,8 @@ AC_SUBST([HAVE_X11_LEGACY])
 AC_ARG_ENABLE([x11-legacy],
     [AS_HELP_STRING([--enable-x11-legacy], [add support for Xorg security extension and xvfb X11 server])])
 AS_IF([test "x$enable_x11_legacy" = "xyes"], [
-	HAVE_X11_LEGACY="-DHAVE_X11_LEGACY"
 	HAVE_X11="-DHAVE_X11"
+	HAVE_X11_LEGACY="-DHAVE_X11_LEGACY"
 ])
 
 HAVE_FILE_TRANSFER=""
@@ -256,6 +269,7 @@ Features:
    disable user profiles: $HAVE_ONLY_SYSCFG_PROFILES
    enable --output logging: $HAVE_OUTPUT
    file transfer support: $HAVE_FILE_TRANSFER
+   --ip=dhcp: $HAVE_IP_DHCP
    Landlock support: $HAVE_LANDLOCK
    network: $HAVE_NETWORK
    SELinux labeling support: $HAVE_SELINUX

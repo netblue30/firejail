@@ -14,7 +14,6 @@ blacklist ${PATH}/tclsh
 blacklist ${PATH}/tcsh
 blacklist ${PATH}/zsh
 
-# Note: This list should be kept in sync with the one in ../ids.config.
 ### shells global ###
 # all
 blacklist /etc/dircolors

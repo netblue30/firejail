@@ -91,6 +91,9 @@ static void usage(void) {
 
 
 int main(int argc, char **argv) {
+	assert(argc > 0);
+	assert(argv);
+
 	int i;
 #ifdef DEBUG
 	printf("%s:%d: %s\n", __FILE__, __LINE__, __func__);
@@ -109,10 +112,13 @@ int main(int argc, char **argv) {
 		return 0;
 	}
 
+	int die_with_parent = 0;
 	for (i = 1; i < argc; i++) {
 #ifdef DEBUG
 		printf("%s:%d: %s: %s\n", __FILE__, __LINE__, __func__, argv[i]);
 #endif
+		if (strcmp(argv[i], "--die-with-parent") == 0)
+			die_with_parent = 1;
 		if (*argv[i] != '/') // enforcing $(PATH) for our target
 			continue;
 		if (ok_to_run(argv[i])) {
@@ -138,6 +144,11 @@ int main(int argc, char **argv) {
 		exit(1);
 	}
 
+	// Note: Callers that use --die-with-parent expect bwrap and the target
+	// to be killed when they exit (see #7303).
+	if (die_with_parent && prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0) == -1)
+		errExit("prctl");
+
 	pid_t child = fork();
 	if (child == -1)
 		errExit("fork");
@@ -145,6 +156,7 @@ int main(int argc, char **argv) {
 	if (child == 0) {
 		// kill the target if the parent dies
 		prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0);
+		assert(arglist[0]);
 		execvp(arglist[0], arglist);
 
 		// execvp only returns on failure

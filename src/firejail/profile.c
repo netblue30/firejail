@@ -24,7 +24,10 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
+extern char *xephyr_extra_params;
 extern char *xephyr_screen;
+extern char *xvfb_extra_params;
+extern char *xvfb_screen;
 
 #define MAX_READ 8192		// line buffer for profile files
 #define MAX_LIST 16384		// size limit for argument lists
@@ -304,6 +307,18 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 		}
 		return 0;
 	}
+	if (strncmp(ptr, "xephyr-extra-params ", 20) == 0) {
+#ifdef HAVE_X11
+		if (checkcfg(CFG_X11)) {
+			xephyr_extra_params = strdup(ptr + 20);
+			if (!xephyr_extra_params)
+				errExit("strdup");
+		}
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#endif
+		return 0;
+	}
 	if (strncmp(ptr, "xephyr-screen ", 14) == 0) {
 #ifdef HAVE_X11
 		if (checkcfg(CFG_X11)) {
@@ -313,6 +328,34 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 		}
 		else
 			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#endif
+		return 0;
+	}
+	if (strncmp(ptr, "xvfb-extra-params ", 18) == 0) {
+#ifdef HAVE_X11
+#ifdef HAVE_X11_LEGACY
+		if (checkcfg(CFG_X11)) {
+			xvfb_extra_params = strdup(ptr + 18);
+			if (!xvfb_extra_params)
+				errExit("strdup");
+		}
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#endif
+#endif
+		return 0;
+	}
+	if (strncmp(ptr, "xvfb-screen ", 12) == 0) {
+#ifdef HAVE_X11
+#ifdef HAVE_X11_LEGACY
+		if (checkcfg(CFG_X11)) {
+			xvfb_screen = strdup(ptr + 12);
+			if (!xvfb_screen)
+				errExit("strdup");
+		}
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#endif
 #endif
 		return 0;
 	}
@@ -890,7 +933,7 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 			// configure this IP address for the last bridge defined
 			if (strcmp(ptr + 3, "none") == 0)
 				br->arg_ip_none = 1;
-#if 0 // --ip=dhcp disabled in 0.9.81
+#ifdef HAVE_IP_DHCP // --ip=dhcp disabled in 0.9.81
 			else if (strcmp(ptr + 3, "dhcp") == 0) {
 				br->arg_ip_none = 1;
 				br->arg_ip_dhcp = 1;
@@ -921,7 +964,7 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 				fprintf(stderr, "Error: cannot configure the IP address twice for the same interface\n");
 				exit(1);
 			}
-#if 0 // --ip=dhcp disabled in 0.9.81
+#ifdef HAVE_IP_DHCP // --ip=dhcp disabled in 0.9.81
 			// configure this IP address for the last bridge defined
 			if (strcmp(ptr + 4, "dhcp") == 0)
 				br->arg_ip6_dhcp = 1;
@@ -935,7 +978,7 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 				br->ip6sandbox = strdup(ptr + 4);
 				if (br->ip6sandbox == NULL)
 					errExit("strdup");
-#if 0 // --ip=dhcp disabled in 0.9.81
+#ifdef HAVE_IP_DHCP // --ip=dhcp disabled in 0.9.81
 			}
 #endif
 		}
@@ -1340,6 +1383,64 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 
 	if (strcmp(ptr, "x11 none") == 0) {
 		arg_x11_block = 1;
+		return 0;
+	}
+
+	if (strcmp(ptr, "x11 xephyr") == 0) {
+#ifdef HAVE_X11
+		if (checkcfg(CFG_X11)) {
+			const char *x11env = env_get("FIREJAIL_X11");
+			if (x11env && strcmp(x11env, "yes") == 0) {
+				return 0;
+			}
+			else {
+				// start x11
+				x11_start_xephyr(cfg.original_argc, cfg.original_argv);
+				exit(0);
+			}
+		}
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#endif
+		return 0;
+	}
+
+	if (strcmp(ptr, "x11 xorg") == 0) {
+#ifdef HAVE_X11
+#ifdef HAVE_X11_LEGACY
+		if (checkcfg(CFG_X11))
+			arg_x11_xorg = 1;
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#else
+		fprintf(stderr, "Error: \"x11 xorg\" is unavailable (see ./configure --enable-x11-legacy)\n");
+		exit(1);
+#endif
+#endif
+		return 0;
+	}
+
+	if (strcmp(ptr, "x11 xvfb") == 0) {
+#ifdef HAVE_X11
+#ifdef HAVE_X11_LEGACY
+		if (checkcfg(CFG_X11)) {
+			const char *x11env = env_get("FIREJAIL_X11");
+			if (x11env && strcmp(x11env, "yes") == 0) {
+				return 0;
+			}
+			else {
+				// start x11
+				x11_start_xvfb(cfg.original_argc, cfg.original_argv);
+				exit(0);
+			}
+		}
+		else
+			warning_feature_disabled(fname, lineno, ptr, CFG_X11);
+#else
+		fprintf(stderr, "Error: \"x11 xvfb\" is unavailable (see ./configure --enable-x11-legacy)\n");
+		exit(1);
+#endif
+#endif
 		return 0;
 	}
 

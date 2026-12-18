@@ -52,6 +52,7 @@ static int __attribute__((noreturn)) sbox_do_exec_v(unsigned filtermask, char * 
 			errExit("asprintf");
 	new_environment[env_index++] = "FIREJAIL_PLUGIN="; // always set
 
+	int tmp;
 	if (filtermask & SBOX_STDIN_FROM_FILE) {
 		int fd;
 		if((fd = open(SBOX_STDIN_FILE, O_RDONLY)) == -1) {
@@ -59,14 +60,16 @@ static int __attribute__((noreturn)) sbox_do_exec_v(unsigned filtermask, char * 
 			        SBOX_STDIN_FILE, strerror(errno));
 			exit(1);
 		}
-		if (dup2(fd, STDIN_FILENO) == -1)
+		tmp = dup2(fd, STDIN_FILENO);
+		if (tmp == -1)
 			errExit("dup2");
 		close(fd);
 	}
 	else if ((filtermask & SBOX_ALLOW_STDIN) == 0) {
 		int fd = open("/dev/null",O_RDWR, 0);
 		if (fd != -1) {
-			if (dup2(fd, STDIN_FILENO) == -1)
+			tmp = dup2(fd, STDIN_FILENO);
+			if (tmp == -1)
 				errExit("dup2");
 			close(fd);
 		}

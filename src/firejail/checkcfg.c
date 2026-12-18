@@ -28,10 +28,10 @@
 
 static int initialized = 0;
 static int cfg_val[CFG_MAX];
-char *xephyr_screen = "800x600";
 char *xephyr_extra_params = "";
-char *xvfb_screen = "800x600x24";
+char *xephyr_screen = "800x600";
 char *xvfb_extra_params = "";
+char *xvfb_screen = "800x600x24";
 char *netfilter_default = NULL;
 int arg_max_count = MAX_ARGS; // maximum number of command arguments (argc)
 unsigned long arg_max_len = MAX_ARG_LEN; // --foobar=PATH
@@ -47,6 +47,7 @@ const char *const cfgstr[] = {
 	[CFG_ALLOW_TRAY] = "allow-tray",
 	[CFG_APPARMOR] = "apparmor",
 	[CFG_ARP_PROBES] = "arp-probes",
+	[CFG_ARP_PROBE_TIMEOUT] = "arp-probe-timeout",
 	[CFG_BIND] = "bind",
 	[CFG_BROWSER_ALLOW_DRM] = "browser-allow-drm",
 	[CFG_BROWSER_DISABLE_U2F] = "browser-disable-u2f",
@@ -113,6 +114,7 @@ int checkcfg(int val) {
 		cfg_val[CFG_FIREJAIL_PROMPT] = 0;
 		cfg_val[CFG_DISABLE_MNT] = 0;
 		cfg_val[CFG_ARP_PROBES] = DEFAULT_ARP_PROBES;
+		cfg_val[CFG_ARP_PROBE_TIMEOUT] = DEFAULT_ARP_PROBE_TIMEOUT;
 		cfg_val[CFG_SECCOMP_ERROR_ACTION] = -1;
 		cfg_val[CFG_BROWSER_ALLOW_DRM] = 0;
 		cfg_val[CFG_ALLOW_TRAY] = 0;
@@ -206,6 +208,15 @@ int checkcfg(int val) {
 					printf("netfilter default file %s\n", fname);
 			}
 
+			// Xephyr command extra parameters
+			else if (strncmp(ptr, "xephyr-extra-params ", 20) == 0) {
+				if (*xephyr_extra_params != '\0')
+					goto errout;
+				xephyr_extra_params = strdup(ptr + 20);
+				if (!xephyr_extra_params)
+					errExit("strdup");
+			}
+
 			// Xephyr screen size
 			else if (strncmp(ptr, "xephyr-screen ", 14) == 0) {
 				// expecting two numbers and an x between them
@@ -218,18 +229,18 @@ int checkcfg(int val) {
 					errExit("asprintf");
 			}
 
-			// Xephyr command extra parameters
-			else if (strncmp(ptr, "xephyr-extra-params ", 20) == 0) {
-				if (*xephyr_extra_params != '\0')
-					goto errout;
-				xephyr_extra_params = strdup(ptr + 20);
-				if (!xephyr_extra_params)
-					errExit("strdup");
-			}
-
 			// xpra server extra parameters
 			else if (strncmp(ptr, "xpra-extra-params ", 18) == 0) {
 				fwarning("%s:%d: 'x11=xpra' feature was removed in firejail version 0.9.81\n", fname, line);
+			}
+
+			// Xvfb extra parameters
+			else if (strncmp(ptr, "xvfb-extra-params ", 18) == 0) {
+				if (*xvfb_extra_params != '\0')
+					goto errout;
+				xvfb_extra_params = strdup(ptr + 18);
+				if (!xvfb_extra_params)
+					errExit("strdup");
 			}
 
 			// Xvfb screen size
@@ -243,15 +254,6 @@ int checkcfg(int val) {
 					goto errout;
 				if (asprintf(&xvfb_screen, "%ux%ux%u", n1, n2, n3) == -1)
 					errExit("asprintf");
-			}
-
-			// Xvfb extra parameters
-			else if (strncmp(ptr, "xvfb-extra-params ", 18) == 0) {
-				if (*xvfb_extra_params != '\0')
-					goto errout;
-				xvfb_extra_params = strdup(ptr + 18);
-				if (!xvfb_extra_params)
-					errExit("strdup");
 			}
 
 			// quiet by default
@@ -308,6 +310,14 @@ int checkcfg(int val) {
 				if (arp_probes <= 1 || arp_probes > 30)
 					goto errout;
 				cfg_val[CFG_ARP_PROBES] = arp_probes;
+			}
+
+			// arp probe timeout
+			else if (strncmp(ptr, "arp-probe-timeout ", 18) == 0) {
+				int arp_probe_timeout = atoi(ptr + 18);
+				if (arp_probe_timeout < 10 || arp_probe_timeout > 5000)
+					goto errout;
+				cfg_val[CFG_ARP_PROBE_TIMEOUT] = arp_probe_timeout;
 			}
 
 			// file copy limit
@@ -430,6 +440,13 @@ static const char *const compiletime_support =
 
 	"\n\t- file transfer support is "
 #ifdef HAVE_FILE_TRANSFER
+		"enabled"
+#else
+		"disabled"
+#endif
+
+	"\n\t- --ip=dhcp support is "
+#ifdef HAVE_IP_DHCP
 		"enabled"
 #else
 		"disabled"

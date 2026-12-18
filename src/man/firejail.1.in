@@ -1100,7 +1100,7 @@ default gateway is assigned by default.
 Example:
 .br
 $ firejail \-\-net=eth0 \-\-ip=10.10.20.56 /usr/bin/firefox
-#if 0
+#ifdef HAVE_IP_DHCP
 .TP
 \fB\-\-ip=dhcp
 Acquire an IP address and default gateway for the last interface defined by a
@@ -1153,7 +1153,7 @@ Example:
 $ firejail \-\-net=eth0 \-\-ip6=2001:0db8:0:f101::1/64 /usr/bin/firefox
 
 Note: you don't need this option if you obtain your ip6 address from router via SLAAC (your ip6 address and default route will be configured by kernel automatically).
-#if 0
+#ifdef HAVE_IP_DHCP
 .TP
 \fB\-\-ip6=dhcp
 Acquire an IPv6 address and default gateway for the last interface defined by a
@@ -2722,17 +2722,21 @@ Example:
 .br
 $ firejail \-\-noprofile \-\-seccomp=execve sh
 .br
-Parent pid 32751, child pid 32752
+\&...
+.br
+Parent pid 728916, child pid 728917
+.br
+Base filesystem installed in 0.05 ms
+.br
+Seccomp list in: execve; check list: @default-keep; postlist: execve
 .br
 Post-exec seccomp protector enabled
 .br
-list in: execve, check list: @default-keep prelist: (null), postlist: execve
-.br
-Child process initialized in 46.44 ms
+Child process initialized in 9.59 ms
 .br
 $ ls
 .br
-Operation not permitted
+sh: 1: ls: Operation not permitted
 
 .TP
 \fB\-\-seccomp.block\-secondary
@@ -3314,29 +3318,57 @@ directory, and a skeleton filesystem is created based on the original /var/log.
 Example:
 .br
 $ sudo firejail \-\-writable\-var\-log
-
 #ifdef HAVE_X11
 .TP
 \fB\-\-x11
-Sandbox the application using Xephyr X11 server.
-The sandbox will prevent screenshot and keylogger applications started inside the sandbox from accessing
-clients running outside the sandbox. The default window size is 800x600.
-This can be modified in /etc/firejail/firejail.config file.
-.r
-
-.br
-Note: A network namespace needs to be instantiated in order to deny access to X11 abstract Unix domain socket.
+Enable X11 sandboxing.
+The sandbox will prevent screenshot and keylogger applications started inside
+the sandbox from accessing clients running outside the sandbox.
+By default this command tries to use Xephyr (see \fB\-\-x11=xephyr\fR).
 .br
 
 .br
-Xephyr is developed by Xorg project. On Debian platforms it is installed with the command \fBsudo apt-get install xserver-xephyr\fR.
-This feature is not available when running as root.
+Some modes (such as Xephyr) require a network namespace to be instantiated in
+order to disable access to the X11 abstract Unix socket.
+If this is not possible, the user can disable the abstract socket by adding
+"-nolisten local" to the Xorg command line at the system level.
 .br
 
 .br
 Example:
 .br
 $ firejail \-\-x11 \-\-net=eth0 /usr/bin/firefox
+.TP
+\fB\-\-x11=none
+Blacklist /tmp/.X11-unix directory, ${HOME}/.Xauthority and the file specified
+in ${XAUTHORITY} environment variable.
+Remove DISPLAY and XAUTHORITY environment variables.
+Stop with error message if X11 abstract socket will be accessible in jail.
+.TP
+\fB\-\-x11=xephyr
+Enable X11 sandboxing using Xephyr.
+The default window size is 800x600.
+This can be modified in /etc/firejail/firejail.config file.
+.br
+
+.br
+Note: A network namespace needs to be instantiated in order to deny access to
+X11 abstract Unix domain socket.
+.br
+
+.br
+Xephyr is developed by Xorg project.
+On Debian platforms it is installed with the command \fBsudo apt-get install
+xserver-xephyr\fR.
+On openSUSE platforms it is installed with the command \fBsudo zypper install
+xorg\-x11\-server\-extra\fR.
+This feature is not available when running as root.
+.br
+
+.br
+Example:
+.br
+$ firejail \-\-x11=xephyr \-\-net=eth0 /usr/bin/firefox
 .br
 
 .br
@@ -3344,30 +3376,29 @@ You can also run a display server inside the sandbox.
 .br
 
 .br
-$ firejail \-\-x11 \-\-net=eth0 /usr/bin/openbox
+$ firejail \-\-x11=xephyr \-\-net=eth0 /usr/bin/openbox
 .br
 
 .br
 A security profile for openbox is provided.
-
-.TP
-\fB\-\-x11=none
-Blacklist /tmp/.X11-unix directory, ${HOME}/.Xauthority and the file specified in ${XAUTHORITY} environment variable.
-Remove DISPLAY and XAUTHORITY environment variables.
-Stop with error message if X11 abstract socket will be accessible in jail.
 #endif
-
 #ifdef HAVE_X11_LEGACY
 .TP
 \fB\-\-x11=xorg
-Sandbox the application using the untrusted mode implemented by X11 security extension.
-The extension is available in Xorg package
-and it is installed by default on most Linux distributions. It provides support for a simple trusted/untrusted
-connection model. Untrusted clients are restricted in certain ways to prevent them from reading window
-contents of other clients, stealing input events, etc.
+Sandbox the application using the untrusted mode implemented by X11 security
+extension.
+The extension is available in Xorg package and it is installed by default on
+most Linux distributions.
+It provides support for a simple trusted/untrusted connection model.
+Untrusted clients are restricted in certain ways to prevent them from reading
+window contents of other clients, stealing input events, etc.
+.br
 
-The untrusted mode has several limitations. A lot of regular programs assume they are a trusted X11 clients
-and will crash or lock up when run in untrusted mode. Chromium browser and xterm are two examples.
+.br
+The untrusted mode has several limitations.
+A lot of regular programs assume they are a trusted X11 clients and will crash
+or lock up when run in untrusted mode.
+Chromium browser and xterm are two examples.
 Firefox and transmission-gtk seem to be working fine.
 A network namespace is not required for this option.
 .br
@@ -3376,17 +3407,19 @@ A network namespace is not required for this option.
 Example:
 .br
 $ firejail \-\-x11=xorg /usr/bin/firefox
-
 .TP
 \fB\-\-x11=xvfb
 Start Xvfb X11 server and attach the sandbox to this server.
-Xvfb, short for X virtual framebuffer, performs all graphical operations in memory
-without showing any screen output. Xvfb is mainly used for remote access and software
-testing on headless servers.
+Xvfb, short for X virtual framebuffer, performs all graphical operations in
+memory without showing any screen output.
+Xvfb is mainly used for remote access and software testing on headless servers.
 .br
 
 .br
-On Debian platforms Xvfb is installed with the command \fBsudo apt\-get install xvfb\fR.
+On Debian platforms Xvfb is installed with the command \fBsudo apt\-get install
+xvfb\fR.
+On openSUSE platforms Xvfb is installed with the command \fBsudo zypper install
+xorg\-x11\-server\-Xvfb\fR.
 This feature is not available when running as root.
 .br
 
@@ -3395,10 +3428,11 @@ Example: remote VNC access
 .br
 
 .br
-On the server we start a sandbox using Xvfb and openbox
-window manager. The default size of Xvfb screen is 800x600 - it can be changed
-in /etc/firejail/firejail.config (xvfb-screen). Some sort of networking (--net) is required
-in order to isolate the abstract sockets used by other X servers.
+On the server we start a sandbox using Xvfb and openbox window manager.
+The default size of Xvfb screen is 800x600 - it can be changed in
+/etc/firejail/firejail.config (xvfb-screen).
+Some sort of networking (--net) is required in order to isolate the abstract
+sockets used by other X servers.
 .br
 
 .br
@@ -3434,36 +3468,58 @@ On the client machine we start a VNC viewer and use it to connect to our server:
 
 .br
 $ vncviewer
-.br
 #endif
-
 #ifdef HAVE_X11
 .TP
 \fB\-\-xephyr\-extra\-params=OPTIONS
-Set Xephyr server command extra parameters for Xephyr X11 server. The setting will overwrite the default set in /etc/firejail/firejail.config
-for the current sandbox. Run Xephyr -help to get a list of available options.
+Set Xephyr server command extra parameters for \-\-x11=xephyr.
+The setting will overwrite the default set in /etc/firejail/firejail.config for
+the current sandbox.
+Run Xephyr -help to get a list of available options.
 .br
 
 .br
 Example:
 .br
-$ firejail \-\-net=eth0 \-\-x11 \-\-xephyr\-extra\-params="\-title firefox" /usr/bin/firefox
-.br
-
+$ firejail \-\-net=eth0 \-\-x11=xephyr \-\-xephyr\-extra\-params="\-title firefox" /usr/bin/firefox
 .TP
 \fB\-\-xephyr\-screen=WIDTHxHEIGHT
-Set screen size for Xephyr X11 server. The setting will overwrite the default set in /etc/firejail/firejail.config
-for the current sandbox. Run xrandr to get a list of supported resolutions on your computer.
+Set screen size for \-\-x11=xephyr.
+The setting will overwrite the default set in /etc/firejail/firejail.config for
+the current sandbox.
+Run xrandr to get a list of supported resolutions on your computer.
 .br
 
 .br
 Example:
 .br
-$ firejail \-\-net=eth0 \-\-x11 \-\-xephyr\-screen=640x480 /usr/bin/firefox
+$ firejail \-\-net=eth0 \-\-x11=xephyr \-\-xephyr\-screen=640x480 /usr/bin/firefox
+#ifdef HAVE_X11_LEGACY
+.TP
+\fB\-\-xvfb\-extra\-params=OPTIONS
+Set Xvfb command extra parameters for \-\-x11=xvfb.
+The setting will overwrite the default set in /etc/firejail/firejail.config for
+the current sandbox.
 .br
 
+.br
+Example:
+.br
+$ firejail \-\-net=eth0 \-\-x11=xvfb \-\-xvfb\-extra\-params="-pixdepths 8 24 32" /usr/bin/firefox
+.TP
+\fB\-\-xvfb\-screen=WIDTHxHEIGHTxCOLORDEPTH
+Set screen size for \-\-x11=xvfb.
+The setting will overwrite the default set in /etc/firejail/firejail.config for
+the current sandbox.
+Run xrandr to get a list of supported resolutions on your computer.
+.br
+
+.br
+Example:
+.br
+$ firejail \-\-net=eth0 \-\-x11=xvfb \-\-xvfb\-screen=640x480x24 /usr/bin/firefox
 #endif
-.\" Note: Keep this in sync with invalid_name() in src/firejail/util.c.
+#endif
 #ifdef HAVE_APPARMOR
 .SH APPARMOR
 .TP
@@ -3778,7 +3834,7 @@ Sandbox running time in hours:minutes:seconds format.
 .TP
 USER
 The owner of the sandbox.
-
+.\" Note: Keep this in sync with invalid_name() in src/firejail/util.c.
 .SH NAME VALIDATION
 For simplicity, the same name validation is used for multiple options.
 Rules:

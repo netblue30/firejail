@@ -15,7 +15,7 @@ testconfigure() {
 	msg="$1"
 	shift
 
-	printf '%s...' "$msg" >> "$result"
+	printf 'TESTING: %s...' "$msg" >> "$result"
 	make distclean
 
 	(
@@ -38,7 +38,7 @@ testmake() {
 
 	(
 		set -x
-		make -j "$(nproc)" "$@"
+		make -j "$(nproc)" -Orecurse "$@"
 	) 2>&1 | tee -a "$output"
 
 	errors="$(grep -E -c -i 'error:' "$output")"
@@ -95,6 +95,10 @@ msg='enable apparmor'
 testconfigure "$msg" --enable-fatal-warnings --enable-apparmor &&
 testmake "$msg"
 
+msg='enable --ip=dhcp'
+testconfigure "$msg" --enable-fatal-warnings --enable-ip-dhcp &&
+testmake "$msg"
+
 msg='disable landlock'
 testconfigure "$msg" --enable-fatal-warnings --disable-landlock &&
 testmake "$msg"
@@ -117,3 +121,7 @@ make distclean
 echo "*******************************************"
 echo "All fine!!!" >> "$result"
 cat "$result"
+echo "*******************************************"
+echo
+
+grep -a TESTING "$result" && ! grep -a -q "TESTING ERROR" "$result"

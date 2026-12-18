@@ -4,6 +4,9 @@ include whitelist-usr-share-common.local
 
 # common /usr/share whitelist for all profiles
 
+whitelist /usr/share/Kvantum
+whitelist /usr/share/Modules
+whitelist /usr/share/X11
 whitelist /usr/share/alsa
 whitelist /usr/share/applications
 whitelist /usr/share/ca-certificates
@@ -32,13 +35,12 @@ whitelist /usr/share/gtksourceview-3.0
 whitelist /usr/share/gtksourceview-4
 whitelist /usr/share/gtksourceview-5
 whitelist /usr/share/hunspell
-whitelist /usr/share/hyphen
 whitelist /usr/share/hwdata
+whitelist /usr/share/hyphen
 whitelist /usr/share/icons
 whitelist /usr/share/icu
 whitelist /usr/share/knotifications5
 whitelist /usr/share/kservices5
-whitelist /usr/share/Kvantum
 whitelist /usr/share/kxmlgui5
 whitelist /usr/share/libdrm
 whitelist /usr/share/libthai
@@ -46,7 +48,6 @@ whitelist /usr/share/locale
 whitelist /usr/share/locale-langpack
 whitelist /usr/share/mime
 whitelist /usr/share/misc
-whitelist /usr/share/Modules
 whitelist /usr/share/myspell
 whitelist /usr/share/p11-kit
 whitelist /usr/share/perl
@@ -71,8 +72,8 @@ whitelist /usr/share/texmf
 whitelist /usr/share/themes
 whitelist /usr/share/thumbnail.so
 whitelist /usr/share/uim
+whitelist /usr/share/union
 whitelist /usr/share/vulkan
-whitelist /usr/share/X11
 whitelist /usr/share/xkeyboard-config-2
 whitelist /usr/share/xml
 whitelist /usr/share/zenity

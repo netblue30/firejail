@@ -1,3 +1,46 @@
+firejail (0.9.83) baseline; urgency=low
+  * work in progress
+  * feature: restore `x11 (xorg|xvfb)` profile commands (#7305)
+  * feature: restore --x11=xephyr option (#7310)
+  * feature: add arp-probe-timeout to firejail.config (#7309)
+  * feature: add missing xephyr-extra-params profile command (#7314)
+  * feature: add xvfb-extra-params / xvfb-screen profile commands (#7315 #7322)
+  * feature: add --enable-ip-dhcp to enable --ip=dhcp (#7321)
+  * modif: use semicolons to split fields in seccomp list message (#7294)
+  * modif: allow `userns` in firejail-default apparmor profile - `userns` is
+    needed for certain programs on apparmor >= 4 but is unsupported in earlier
+    apparmor versions (#7078 #7080)
+  * bugfix: arp: listen for a reply after every probe (#7307)
+  * bugfix: fix comparison of --xephyr-extra-params= (da90c25)
+  * bugfix: fbwrap: honor --die-with-parent (#7303 #7317)
+  * bugfix: allow single quotes in paths again (36ac337)
+  * test: fnettrace-sni: fix for debian.org redirect (e9481ec)
+  * test/utils/firemon-events.exp: disable test to fix CI (cca0bf3)
+  * docs: fix removal of x11 options (4029341 4b8805f 3179278)
+  * docs: man: fix formatting in x11 sections (ea71611)
+  * docs: add openSUSE instructions to README and firejail(1) (#7329)
+  * docs: fix typo of "seccomp-bpf" in debian control files (#7324)
+  * build: improve testcompile.sh (452ff3c ebd21ed 83a23ef)
+  * build: make: print CC version in print-env (875c0c8)
+  * build: fix gcc -fanalyzer warnings (#7333)
+  * build: support apparmor 3/4 profiles (#7341)
+  * ci: update ubuntu-22.04 to ubuntu-24.04 (#7319)
+  * ci: exclude broken aws apt mirrors to fix apt-get update/install (#7320)
+  * ci: run `make print-env` after ./configure (bd93d4e)
+  * ci: add testcompile job (#7330)
+  * ci: update to ubuntu-26.04 and clang-22 (#7331)
+  * ci: fix duplicated job runs from push + PR events (#7334)
+  * ci: build-extra: update gcc-12 to gcc-16 (#7337)
+  * profiles: mpv: fix dbus mpris (#7298)
+  * profiles: remove more remnants of xpra (#7302)
+  * profiles: nextcloud: add new dbus name (#7311 #7313)
+  * profiles: whitelist paths to fix theming for kde programs (#7340 #7342)
+-- netblue30 <netblue30@yahoo.com>  Mon, 3 Nov 2026 08:00:00 -0500
+
+firejail (0.9.82.2) baseline; urgency=low
+  * docs: RELNOTES: fix release date and improve some items in 0.9.82
+-- netblue30 <netblue30@yahoo.com>  Mon, 3 Nov 2026 08:00:00 -0500
+
 firejail (0.9.82) baseline; urgency=low
   * security: create `~/.config/firejail` to prevent sandbox escape (#7154)
   * security: fix use of dangling pointer for netns argument (#7246)
@@ -14,30 +57,27 @@ firejail (0.9.82) baseline; urgency=low
   * modif: add fchroot syscall (928e6ff 541dd07)
   * modif: move hardcoded blacklist ~/.config/firejail into disable-common
     (#7132 #7282)
-  * modif/removal: X11 code restructuring:
-    --x11=xpra support was removed.
-    --x11=xorg support (Xorg security extension) was disabled in the default
-    software configuration, the user will need to add --enable-x11-legacy flag
-    for ./configure (./configure --enable-x11-legacy)
-    --x11=xvfb support (xvfb display server) is disabled in the default software
-    configuration, the user will need to add --enable-x11-legacy flag for
-    ./configure (./configure --enable-x11-legacy)
-    --x11=xephyr command is removed, however, Xephyr display server is used by
-    default by --x11 command.
-  * removal: temporarily disabled --ip=dhcp. ISC-DHCP is no longer supported
-     in Debian. We will bring back this option in release 0.9.84 using
-     a different DHCP client
-     (https://tracker.debian.org/news/1782808/removed-443-p1-8-from-unstable/)
-  * removal: --bandwidth= command (#7197)
-  * removal: --tracelog/blacklist-nolog commands (#7198)
-  * removal: ./configure --enable-busybox-workaround option (#7199)
-  * removal: --private-home command (#7200)
-  * removal: ./configure --disable-sandbox-check option (#7201)
-  * removal: --x11=xpra option (#7207)
-  * removal: firecfg --guide; the pertinent information was moved in
+  * removal: remove --bandwidth= command (#7197)
+  * removal: remove --tracelog/blacklist-nolog commands (#7198)
+  * removal: remove ./configure --enable-busybox-workaround option (#7199)
+  * removal: remove --private-home command (#7200)
+  * removal: remove ./configure --disable-sandbox-check option (#7201)
+  * removal: disable --chroot= by default (#7202)
+  * removal: remove --x11=xpra option (#7207)
+  * removal: remove firecfg --guide - the pertinent information was moved in
     man firejail (#7260)
-  * removal: private-lib (#7261)
-  * removal: ssh restricted shell feature (#7262)
+  * removal: remove private-lib (#7261)
+  * removal: remove ssh restricted shell feature (#7262)
+  * removal: disable --x11=(xorg|xvfb) options by default - this means the Xorg
+    security extension and the xvfb display server; use ./configure
+    --enable-x11-legacy to re-enable (#7263)
+  * removal: remove --x11=xephyr option - the Xephyr display server is used by
+    --x11 by default (#7297)
+  * removal: temporarily disable --ip=dhcp - ISC-DHCP is no longer supported in
+    Debian. We plan to bring back this option in release 0.9.84 using a
+    different DHCP client
+    (https://tracker.debian.org/news/1782808/removed-443-p1-8-from-unstable/)
+    (#7264)
   * bugfix: disable /run/systemd/resolve with net=none - fixes potential DNS
     leaks when using systemd-resolved (#7209 #7216)
   * bugfix: fbwrap: wait for target and propagate exit code (#7081 #7224)
@@ -60,20 +100,17 @@ firejail (0.9.82) baseline; urgency=low
   * build: netfilter.c: replace `system()` with `execv()` (#7159)
   * build: remove etc-fixes directory (#7148)
   * build: fix scan-build warnings (#7205)
-  * build: disable --chroot= by default (#7202)
   * build: simplify and improve test-compile (#7206)
   * build: test: fix cleaning of some temporary files (#7222)
   * build: test: format/improve targets (#7223)
   * build: test: sync `DISTFILES_TEST` with `TESTS` (#7238)
-  * build: disable --x11=(xorg|xvfb) options by default (#7263)
-  * build: disable --ip=dhcp by default (#7264)
   * test: fix unescaped newlines in error messages (#7146)
   * test/fs: improve tests related to macros (#7147)
   * test/fs: deduplicate xdg dirs in macro tests (#7163)
   * test/fs: support and use XDG user dir env vars (#7167)
-  * test/apps: full rewrite; currently make test-apps command test runs tests
-    on about 70 common Linux applications; the test is targeted to Arch
-    and/or Fedora platforms.
+  * test/apps: full rewrite - currently `make test-apps` runs tests on about 70
+    common Linux applications; the test is targeted to Arch and/or Fedora
+    platforms
   * ci: make all main make steps parallel and sync output (#7162)
   * ci: dependabot: split and group codeql actions to fix checks (#7192)
   * ci: update clang-14 to clang-18 (#7203)
@@ -116,7 +153,7 @@ firejail (0.9.82) baseline; urgency=low
   * new profile: tasks-org (#7273)
   * new profile: ChiPass (#7271)
   * new profile: maki (#7285)
--- netblue30 <netblue30@yahoo.com>  Sat, 14 Mar 2026 08:00:00 -0500
+-- netblue30 <netblue30@yahoo.com>  Mon, 2 Nov 2026 08:00:00 -0500
 
 firejail (0.9.80) baseline; urgency=low
   * security: require a full or relative file path for --profile=FILE -

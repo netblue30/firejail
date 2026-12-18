@@ -51,6 +51,11 @@ void rtnl_close(struct rtnl_handle *rth)
 	}
 }
 
+// TODO: False positive warning since gcc 13.
+#if defined(__GNUC__) && __GNUC__ >= 13
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wanalyzer-fd-leak"
+#endif
 int rtnl_open_byproto(struct rtnl_handle *rth, unsigned subscriptions,
 		      int protocol)
 {
@@ -67,12 +72,12 @@ int rtnl_open_byproto(struct rtnl_handle *rth, unsigned subscriptions,
 
 	if (setsockopt(rth->fd,SOL_SOCKET,SO_SNDBUF,&sndbuf,sizeof(sndbuf)) < 0) {
 		perror("SO_SNDBUF");
-		return -1;
+		goto errout;
 	}
 
 	if (setsockopt(rth->fd,SOL_SOCKET,SO_RCVBUF,&rcvbuf,sizeof(rcvbuf)) < 0) {
 		perror("SO_RCVBUF");
-		return -1;
+		goto errout;
 	}
 
 	memset(&rth->local, 0, sizeof(rth->local));
@@ -81,24 +86,31 @@ int rtnl_open_byproto(struct rtnl_handle *rth, unsigned subscriptions,
 
 	if (bind(rth->fd, (struct sockaddr*)&rth->local, sizeof(rth->local)) < 0) {
 		perror("Cannot bind netlink socket");
-		return -1;
+		goto errout;
 	}
 	addr_len = sizeof(rth->local);
 	if (getsockname(rth->fd, (struct sockaddr*)&rth->local, &addr_len) < 0) {
 		perror("Cannot getsockname");
-		return -1;
+		goto errout;
 	}
 	if (addr_len != sizeof(rth->local)) {
 		fprintf(stderr, "Wrong address length %d\n", addr_len);
-		return -1;
+		goto errout;
 	}
 	if (rth->local.nl_family != AF_NETLINK) {
 		fprintf(stderr, "Wrong address family %d\n", rth->local.nl_family);
-		return -1;
+		goto errout;
 	}
 	rth->seq = time(NULL);
 	return 0;
+
+errout:
+	rtnl_close(rth);
+	return -1;
 }
+#if defined(__GNUC__) && __GNUC__ >= 13
+#pragma GCC diagnostic pop
+#endif
 
 int rtnl_open(struct rtnl_handle *rth, unsigned subscriptions)
 {

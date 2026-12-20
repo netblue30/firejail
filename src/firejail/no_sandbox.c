@@ -109,6 +109,7 @@ void run_no_sandbox(int argc, char **argv) {
 	// and find first non option arg:
 	//	- first argument not starting with --,
 	//	- whatever follows after -c (example: firejail -c ls)
+	//	- whatever follows after -- (example: firejail -- ls)
 	int prog_index = 0;
 	int i;
 	for (i = 1; i < argc; i++) {
@@ -120,6 +121,16 @@ void run_no_sandbox(int argc, char **argv) {
 			prog_index = i + 1;
 			if (prog_index == argc) {
 				fprintf(stderr, "Error: option -c requires an argument\n");
+				exit(1);
+			}
+			break;
+		}
+		// double dash - positional params to follow
+		else if (strcmp(argv[i], "--") == 0) {
+			arg_doubledash = 1;
+			prog_index = i + 1;
+			if (prog_index == argc) {
+				fprintf(stderr, "Error: program name not found\n");
 				exit(1);
 			}
 			break;

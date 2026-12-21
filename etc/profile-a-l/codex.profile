@@ -7,10 +7,8 @@ include codex.local
 # Persistent global definitions
 include globals.local
 
-# Note: The config directory can be changed with the CODEX_HOME environment
-# variable (default: ${HOME}/.codex). If it is set, add the corresponding
-# noblacklist/whitelist entries to codex.local (for example:
-# `noblacklist ${HOME}/.config/codex` for `CODEX_HOME="$XDG_CONFIG_HOME/codex"`).
+# Note: The config directory can be changed with the "CODEX_HOME" environment
+# variable.
 noblacklist ${HOME}/.codex
 
 # Add the following lines to codex.local to enable whitelisting in `${HOME}`.

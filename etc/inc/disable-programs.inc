@@ -274,6 +274,7 @@ blacklist ${HOME}/.claws-mail
 blacklist ${HOME}/.clion*
 blacklist ${HOME}/.cliqz
 blacklist ${HOME}/.clonk
+blacklist ${HOME}/.codex
 blacklist ${HOME}/.config/0ad
 blacklist ${HOME}/.config/1Password
 blacklist ${HOME}/.config/2048-qt

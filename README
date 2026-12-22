@@ -1411,6 +1411,8 @@ t-m-w (https://github.com/t-m-w)
 Tom Hense (https://github.com/tomhense)
 	- profiles: mpv: allow dbus mpris (#7134 #7237)
 	- new profile: tasks-org (#7273)
+	- feature: add `${PWD}` macro for the current working directory (#5713
+	  #7346)
 Tom Mellor (https://github.com/kalegrill)
 	- mupen64plus profile
 Tomasz Jan Góralczyk (https://github.com/tjg)

@@ -390,20 +390,6 @@ Note: `userns` is needed for certain programs on apparmor >= 4 but is
 unsupported in earlier apparmor versions (see
 [#7080](https://github.com/netblue30/firejail/issues/7080)).
 
-### `${PWD}` macro
-
-Added on #7346.
-
-`${PWD}` expands to the directory firejail was started from (it is not
-affected by `private-cwd`).  Example from firejail-profile(5):
-
-```text
-       To whitelist the directory firejail was started from, use the ${PWD}
-       macro:
-
-       whitelist ${PWD}
-```
-
 ### Landlock support - ongoing/experimental
 
 * Added on #6078, which is based on #5315 from ChrysoliteAzalea/landlock

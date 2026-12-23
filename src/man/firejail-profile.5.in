@@ -290,12 +290,40 @@ blacklist ${HOME}/.ssh
 .br
 
 .br
-Path macros: ${HOME} (or ~) is expanded to the user home directory, ${CFG} to
-the system configuration directory (/etc/firejail) and ${RUNUSER} to
-/run/user/<UID>.
-The XDG user directory macros ${DESKTOP}, ${DOCUMENTS}, ${DOWNLOADS},
-${MUSIC}, ${PICTURES}, ${PROJECTS}, ${PUBLICSHARE}, ${TEMPLATES} and ${VIDEOS}
-are also supported; they are read from ~/.config/user-dirs.dirs.
+Path macros:
+.br
+
+.RS
+.br
+${CFG}: system configuration directory (/etc/firejail)
+.br
+${DESKTOP}: XDG desktop directory
+.br
+${DOCUMENTS}: XDG documents directory
+.br
+${DOWNLOADS}: XDG download directory
+.br
+${HOME} (or ~): user home directory
+.br
+${MUSIC}: XDG music directory
+.br
+${PICTURES}: XDG pictures directory
+.br
+${PROJECTS}: XDG projects directory
+.br
+${PUBLICSHARE}: XDG public share directory
+.br
+${RUNUSER}: /run/user/<UID>
+.br
+${TEMPLATES}: XDG templates directory
+.br
+${VIDEOS}: XDG videos directory
+.RE
+.br
+
+.br
+The XDG directories are read from ~/.config/user-dirs.dirs.
+.br
 A macro is only expanded at the beginning of a path.
 
 .TP

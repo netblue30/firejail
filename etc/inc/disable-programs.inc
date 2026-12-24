@@ -1307,6 +1307,7 @@ blacklist ${HOME}/.zoom
 blacklist ${HOME}/Applications # used for storing AppImages
 blacklist ${HOME}/Arduino
 blacklist ${HOME}/Monero/wallets
+blacklist ${HOME}/Nano
 blacklist ${HOME}/Nextcloud
 blacklist ${HOME}/Nextcloud/Notes
 blacklist ${HOME}/Postman

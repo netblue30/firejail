@@ -19,7 +19,7 @@ RM ?= rm -f
 MAN_TARGET = man
 
 APPARMOR_DIR = etc/apparmor/3
-ifdef $(HAVE_APPARMOR4)
+ifeq ($(HAVE_APPARMOR4),-DHAVE_APPARMOR4)
 APPARMOR_DIR = etc/apparmor/4
 endif
 

@@ -133,6 +133,11 @@ for path in "${macro_paths[@]}"; do
 	rm -fr "$path/_firejail_test_dir"
 done
 
+mkdir -p ~/_firejail_test_pwd/a ~/_firejail_test_pwd_other
+echo 'TESTING: ${PWD} macro (test/fs/macro-pwd.exp)'
+./macro-pwd.exp
+rm -fr ~/_firejail_test_pwd ~/_firejail_test_pwd_other
+
 echo "TESTING: whitelist empty (test/fs/whitelist-empty.exp)"
 ./whitelist-empty.exp
 

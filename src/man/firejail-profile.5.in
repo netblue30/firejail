@@ -464,6 +464,14 @@ Also /run/user/$UID, $HOME and all directories in /usr are treated as a top dire
 .br
 
 .br
+To whitelist the directory firejail was started from, use the ${PWD} macro:
+.br
+
+.br
+whitelist ${PWD}
+.br
+
+.br
 Symbolic link handling: Whitelisting a path that is a symbolic link will also
 whitelist the path that it points to.
 For example, if ~/foo is whitelisted and it points to ~/bar, then ~/bar will

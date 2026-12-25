@@ -219,6 +219,8 @@ Austin S. Hemmelgarn (https://github.com/Ferroin)
 	- unbound profile update
 Avi Lumelsky (https://github.com/avilum)
 	- syscall.sh improvements
+Avinesh Kumar (https://github.com/Avinesh)
+	- docs: add openSUSE instructions to README and firejail(1) (#7329)
 avallach2000 (https://github.com/avallach2000(
 	- fix qbittorrent profile
 	- support for changing appearance of the Qt6 apps with qt6ct

@@ -80,6 +80,7 @@ void arp_announce(const char *dev, Bridge *br) {
 	addr.sll_family = AF_PACKET;
 	memcpy (addr.sll_addr, ifr.ifr_hwaddr.sa_data, 6);
 	addr.sll_halen = ETH_ALEN;
+	addr.sll_protocol = htons(ETH_P_ARP);
 
 	// build the arp packet header
 	ArpHdr hdr;
@@ -103,7 +104,7 @@ void arp_announce(const char *dev, Bridge *br) {
 	memcpy (frame + 14, &hdr, sizeof(hdr));
 
 	// open layer2 socket
-	if ((sock = socket(PF_PACKET, SOCK_RAW, htons (ETH_P_ALL))) < 0)
+	if ((sock = socket(PF_PACKET, SOCK_RAW, 0)) < 0)
 		errExit("socket");
 
 	if (sendto (sock, frame, 14 + sizeof(ArpHdr), 0, (struct sockaddr *) &addr, sizeof (addr)) <= 0)
@@ -151,6 +152,7 @@ int arp_check(const char *dev, uint32_t destaddr) {
 	addr.sll_family = AF_PACKET;
 	memcpy (addr.sll_addr, ifr.ifr_hwaddr.sa_data, 6);
 	addr.sll_halen = ETH_ALEN;
+	addr.sll_protocol = htons(ETH_P_ARP);
 
 	// build the arp packet header
 	ArpHdr hdr;
@@ -174,8 +176,10 @@ int arp_check(const char *dev, uint32_t destaddr) {
 	memcpy (frame + 14, &hdr, sizeof(hdr));
 
 	// open layer2 socket
-	if ((sock = socket(PF_PACKET, SOCK_RAW, htons (ETH_P_ALL))) < 0)
+	if ((sock = socket(PF_PACKET, SOCK_RAW, 0)) < 0)
 		errExit("socket");
+	if (bind(sock, (struct sockaddr *) &addr, sizeof(addr)) < 0)
+		errExit("bind");
 
 	if (sendto (sock, frame, 14 + sizeof(ArpHdr), 0, (struct sockaddr *) &addr, sizeof (addr)) <= 0)
 		errExit("send");

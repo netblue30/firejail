@@ -81,7 +81,7 @@ AS_IF([test "x$enable_apparmor" = "xyes"], [
 		EXTRA_CFLAGS="$EXTRA_CFLAGS $AA_CFLAGS"
 		LIBS="$LIBS $AA_LIBS"
 	])
-	PKG_CHECK_MODULES([AA], [libapparmor >= 4], [
+	PKG_CHECK_EXISTS([libapparmor >= 4], [
 		HAVE_APPARMOR4="-DHAVE_APPARMOR4"
 	])
 ])

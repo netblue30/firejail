@@ -3750,7 +3750,12 @@ landlock-common.inc) and with a custom set of rules.
 Important notes:
 .PP
 .RS
-- Currently only Landlock ABI version 1 is supported.
+- Currently only the access rights of Landlock ABI version 1 are used, plus,
+with ABI version 2 or later (Linux 5.19+), the right to rename and link files
+between directories that are covered by write access rules
+(LANDLOCK_ACCESS_FS_REFER).
+With ABI version 1, Landlock denies renaming and linking files between
+directories.
 .PP
 - If "lsm=" is used in the kernel command line, it should contain "landlock"
 (such as "lsm=apparmor,landlock"), or else it will be disabled.

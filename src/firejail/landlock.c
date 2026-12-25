@@ -29,6 +29,11 @@
 
 #include <linux/landlock.h>
 
+// Landlock ABI v2 (Linux 5.19)
+#ifndef LANDLOCK_ACCESS_FS_REFER
+#define LANDLOCK_ACCESS_FS_REFER (1ULL << 13)
+#endif
+
 static int ll_ruleset_fd = -1;
 static int ll_abi = -1;
 
@@ -100,6 +105,8 @@ static int ll_create_full_ruleset(void) {
 		LANDLOCK_ACCESS_FS_REMOVE_DIR |
 		LANDLOCK_ACCESS_FS_REMOVE_FILE |
 		LANDLOCK_ACCESS_FS_WRITE_FILE;
+	if (ll_abi >= 2)
+		attr.handled_access_fs |= LANDLOCK_ACCESS_FS_REFER;
 
 	if (arg_debug) {
 		fprintf(stderr, "%s: Creating Landlock ruleset (abi=%d fs=%llx)\n",
@@ -191,6 +198,10 @@ static void ll_fs_write(const char *allowed_path) {
 		LANDLOCK_ACCESS_FS_REMOVE_DIR |
 		LANDLOCK_ACCESS_FS_REMOVE_FILE |
 		LANDLOCK_ACCESS_FS_WRITE_FILE;
+	// Landlock always denies renaming and linking files between different
+	// directories unless the ruleset handles and allows "refer" (ABI v2+).
+	if (ll_abi >= 2)
+		allowed_access |= LANDLOCK_ACCESS_FS_REFER;
 
 	ll_fs(allowed_path, allowed_access, __func__);
 }

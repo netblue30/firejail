@@ -14,6 +14,7 @@ firejail (0.9.83) baseline; urgency=low
   * bugfix: fix comparison of --xephyr-extra-params= (da90c25)
   * bugfix: fbwrap: honor --die-with-parent (#7303 #7317)
   * bugfix: allow single quotes in paths again (36ac337)
+  * bugfix: arp: listen only for ARP on the probed interface (#7343)
   * test: fnettrace-sni: fix for debian.org redirect (e9481ec)
   * test/utils/firemon-events.exp: disable test to fix CI (cca0bf3)
   * docs: fix removal of x11 options (4029341 4b8805f 3179278)
@@ -31,10 +32,15 @@ firejail (0.9.83) baseline; urgency=low
   * ci: update to ubuntu-26.04 and clang-22 (#7331)
   * ci: fix duplicated job runs from push + PR events (#7334)
   * ci: build-extra: update gcc-12 to gcc-16 (#7337)
+  * ci: test: update gcc-12 to gcc-14 (#7350)
   * profiles: mpv: fix dbus mpris (#7298)
   * profiles: remove more remnants of xpra (#7302)
   * profiles: nextcloud: add new dbus name (#7311 #7313)
   * profiles: whitelist paths to fix theming for kde programs (#7340 #7342)
+  * profiles: disable-programs: blacklist ~/Nano (cryptocurrency) (#7353)
+  * new profile: neovide (#7348)
+  * new profile: zeditor (#7347)
+  * new profile: codex (#7349)
 -- netblue30 <netblue30@yahoo.com>  Mon, 3 Nov 2026 08:00:00 -0500
 
 firejail (0.9.82.2) baseline; urgency=low

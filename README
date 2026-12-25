@@ -244,6 +244,7 @@ ayham (https://github.com/ayham-1)
 azixaka (https://github.com/azixaka)
 	- bugfix: arp: listen for a reply after every probe (#7307)
 	- feature: add arp-probe-timeout to firejail.config (#7309)
+	- bugfix: arp: listen only for ARP on the probed interface (#7343)
 Азалия Смарагдова/ChrysoliteAzalea (https://github.com/ChrysoliteAzalea)
 	- add support for custom AppArmor profiles (--apparmor=)
 	- add Landlock support
@@ -439,6 +440,8 @@ dewbasaur (https://github.com/dewbasaur)
 	- block access to history files
 	- Firefox PDF.js exploit (CVE-2015-4495) fixes
 	- Steam profile
+dhyabi2 (https://github.com/dhyabi2)
+	- profiles: disable-programs: blacklist ~/Nano (cryptocurrency) (#7353)
 DiGitHubCap (https://github.com/DiGitHubCap)
 	- deluge profile fix
 	- fix qt5ct colour schemes and QSS
@@ -1413,6 +1416,9 @@ t-m-w (https://github.com/t-m-w)
 Tom Hense (https://github.com/tomhense)
 	- profiles: mpv: allow dbus mpris (#7134 #7237)
 	- new profile: tasks-org (#7273)
+	- new profile: neovide (#7348)
+	- new profile: zeditor (#7347)
+	- new profile: codex (#7349)
 Tom Mellor (https://github.com/kalegrill)
 	- mupen64plus profile
 Tomasz Jan Góralczyk (https://github.com/tjg)

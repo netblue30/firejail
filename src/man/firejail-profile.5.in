@@ -149,6 +149,48 @@ redirect_alias-profile.template - for aliasing/redirecting profiles
 .RE
 
 
+.SH Macros
+The following macros are expanded at the beginning of file and directory names:
+.RS
+${CFG}: system configuration directory (usually /etc/firejail or
+/usr/local/etc/firejail)
+.br
+${DESKTOP}: XDG desktop directory
+.br
+${DOCUMENTS}: XDG documents directory
+.br
+${DOWNLOADS}: XDG download directory
+.br
+${HOME} (or ~): user home directory
+.br
+${MUSIC}: XDG music directory
+.br
+${PATH}: each directory in the PATH environment variable (only in blacklist,
+blacklist\-nolog, noblacklist, read\-only, read\-write, noexec, tmpfs and
+landlock commands)
+.br
+${PICTURES}: XDG pictures directory
+.br
+${PROJECTS}: XDG projects directory
+.br
+${PUBLICSHARE}: XDG public share directory
+.br
+${RUNUSER}: /run/user/<UID>
+.br
+${TEMPLATES}: XDG templates directory
+.br
+${VIDEOS}: XDG videos directory
+.RE
+.PP
+The XDG macros follow the XDG user directories specification
+(see
+.UR https://www.freedesktop.org/wiki/Software/xdg-user-dirs/
+xdg-user-dirs
+.UE )
+and are read from ~/.config/user-dirs.dirs.
+.PP
+A macro is only expanded at the beginning of a path.
+
 .SH Scripting
 Scripting commands:
 
@@ -190,10 +232,7 @@ Include other.profile file.
 
 Example: "include /etc/firejail/disable-common.inc"
 
-The file name can be prefixed with a macro such as ${HOME} or ${CFG}.
-${HOME} is expanded as user home directory, and ${CFG} is expanded as
-Firejail system configuration directory - in most cases /etc/firejail or
-/usr/local/etc/firejail.
+The file name can be prefixed with a macro (see \fBMacros\fR).
 
 Example: "include ${HOME}/myprofiles/profile1" will load "~/myprofiles/profile1" file.
 
@@ -287,44 +326,6 @@ blacklist /usr/bin/gcc*
 blacklist ${PATH}/ifconfig
 .br
 blacklist ${HOME}/.ssh
-.br
-
-.br
-Path macros:
-.br
-
-.RS
-.br
-${CFG}: system configuration directory (/etc/firejail)
-.br
-${DESKTOP}: XDG desktop directory
-.br
-${DOCUMENTS}: XDG documents directory
-.br
-${DOWNLOADS}: XDG download directory
-.br
-${HOME} (or ~): user home directory
-.br
-${MUSIC}: XDG music directory
-.br
-${PICTURES}: XDG pictures directory
-.br
-${PROJECTS}: XDG projects directory
-.br
-${PUBLICSHARE}: XDG public share directory
-.br
-${RUNUSER}: /run/user/<UID>
-.br
-${TEMPLATES}: XDG templates directory
-.br
-${VIDEOS}: XDG videos directory
-.RE
-.br
-
-.br
-The XDG directories are read from ~/.config/user-dirs.dirs.
-.br
-A macro is only expanded at the beginning of a path.
 
 .TP
 \fBbind directory1,directory2
@@ -379,14 +380,6 @@ whitelist ~/.mozilla
 mkdir ~/.cache/mozilla/firefox
 .br
 whitelist ~/.cache/mozilla/firefox
-.br
-
-.br
-For files in /run/user/<PID> use ${RUNUSER} macro:
-.br
-
-.br
-mkdir ${RUNUSER}/firejail\-testing
 .TP
 \fBmkfile file
 Similar to mkdir, this command creates an empty file in user home, or /tmp, or under /run/user/<UID>

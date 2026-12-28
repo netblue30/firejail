@@ -15,6 +15,8 @@ firejail (0.9.83) baseline; urgency=low
   * bugfix: fbwrap: honor --die-with-parent (#7303 #7317)
   * bugfix: allow single quotes in paths again (36ac337)
   * bugfix: arp: listen only for ARP on the probed interface (#7343)
+  * bugfix: sandbox again inside containers (docker, lxc etc) (#7306)
+  * bugfix: fix private-etc memory leaks on repeated options (#7339)
   * test: fnettrace-sni: fix for debian.org redirect (e9481ec)
   * test/utils/firemon-events.exp: disable test to fix CI (cca0bf3)
   * docs: fix removal of x11 options (4029341 4b8805f 3179278)

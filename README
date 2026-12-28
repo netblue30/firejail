@@ -245,6 +245,7 @@ azixaka (https://github.com/azixaka)
 	- bugfix: arp: listen for a reply after every probe (#7307)
 	- feature: add arp-probe-timeout to firejail.config (#7309)
 	- bugfix: arp: listen only for ARP on the probed interface (#7343)
+	- bugfix: sandbox again inside containers (docker, lxc etc) (#7306)
 Азалия Смарагдова/ChrysoliteAzalea (https://github.com/ChrysoliteAzalea)
 	- add support for custom AppArmor profiles (--apparmor=)
 	- add Landlock support
@@ -628,6 +629,8 @@ GovanifY (https://github.com/GovanifY)
 	- Blacklisting openrc paths by defaults
 graywolf (https://github.com/graywolf)
 	- spelling fix
+grey3228 (https://github.com/grey3228)
+	- fix private-etc memory leaks on repeated options (#7339)
 greigdp (https://github.com/greigdp)
 	- Gajim IM client profile
 	- fixed spotify profile

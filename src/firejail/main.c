@@ -1796,7 +1796,7 @@ int main(int argc, char **argv, char **envp) {
 				}
 				if (cfg.etc_private_keep) {
 					char *tmp = NULL;
-					if ( asprintf(&tmp, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0 )
+					if (asprintf(&tmp, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0 )
 						errExit("asprintf");
 					free(cfg.etc_private_keep);
 					cfg.etc_private_keep = tmp;

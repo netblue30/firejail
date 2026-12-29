@@ -1506,8 +1506,11 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 	if (strncmp(ptr, "private-opt ", 12) == 0) {
 		if (checkcfg(CFG_PRIVATE_OPT)) {
 			if (cfg.opt_private_keep) {
-				if ( asprintf(&cfg.opt_private_keep, "%s,%s", cfg.opt_private_keep, ptr + 12) < 0 )
+				char *tmp = NULL;
+				if (asprintf(&tmp, "%s,%s", cfg.opt_private_keep, ptr + 12) < 0)
 					errExit("asprintf");
+				free(cfg.opt_private_keep);
+				cfg.opt_private_keep = tmp;
 			} else {
 				cfg.opt_private_keep = strdup(ptr + 12);
 				if (!cfg.opt_private_keep)
@@ -1524,8 +1527,11 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 	if (strncmp(ptr, "private-srv ", 12) == 0) {
 		if (checkcfg(CFG_PRIVATE_SRV)) {
 			if (cfg.srv_private_keep) {
-				if ( asprintf(&cfg.srv_private_keep, "%s,%s", cfg.srv_private_keep, ptr + 12) < 0 )
+				char *tmp = NULL;
+				if (asprintf(&tmp, "%s,%s", cfg.srv_private_keep, ptr + 12) < 0)
 					errExit("asprintf");
+				free(cfg.srv_private_keep);
+				cfg.srv_private_keep = tmp;
 			} else {
 				cfg.srv_private_keep = strdup(ptr + 12);
 				if (!cfg.srv_private_keep)
@@ -1542,8 +1548,11 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 	if (strncmp(ptr, "private-bin ", 12) == 0) {
 		if (checkcfg(CFG_PRIVATE_BIN)) {
 			if (cfg.bin_private_keep) {
-				if ( asprintf(&cfg.bin_private_keep, "%s,%s", cfg.bin_private_keep, ptr + 12) < 0 )
+				char *tmp = NULL;
+				if (asprintf(&tmp, "%s,%s", cfg.bin_private_keep, ptr + 12) < 0)
 					errExit("asprintf");
+				free(cfg.bin_private_keep);
+				cfg.bin_private_keep = tmp;
 			} else {
 				cfg.bin_private_keep = strdup(ptr + 12);
 				if (!cfg.bin_private_keep)

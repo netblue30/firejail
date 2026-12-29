@@ -110,8 +110,13 @@ static int ll_create_full_ruleset(void) {
 		LANDLOCK_ACCESS_FS_REMOVE_DIR |
 		LANDLOCK_ACCESS_FS_REMOVE_FILE |
 		LANDLOCK_ACCESS_FS_WRITE_FILE;
+
+	// Landlock always denies renaming and linking files between different
+	// directories unless the ruleset handles and allows "refer" (ABI v2+).
 	if (ll_abi >= 2)
 		attr.handled_access_fs |= LANDLOCK_ACCESS_FS_REFER;
+	// Truncating files (truncate(2), ftruncate(2), O_TRUNC) is only
+	// restricted when the ruleset handles "truncate" (ABI v3+).
 	if (ll_abi >= 3)
 		attr.handled_access_fs |= LANDLOCK_ACCESS_FS_TRUNCATE;
 
@@ -205,12 +210,9 @@ static void ll_fs_write(const char *allowed_path) {
 		LANDLOCK_ACCESS_FS_REMOVE_DIR |
 		LANDLOCK_ACCESS_FS_REMOVE_FILE |
 		LANDLOCK_ACCESS_FS_WRITE_FILE;
-	// Landlock always denies renaming and linking files between different
-	// directories unless the ruleset handles and allows "refer" (ABI v2+).
+
 	if (ll_abi >= 2)
 		allowed_access |= LANDLOCK_ACCESS_FS_REFER;
-	// Truncating files (truncate(2), ftruncate(2), O_TRUNC) is only
-	// restricted when the ruleset handles "truncate" (ABI v3+).
 	if (ll_abi >= 3)
 		allowed_access |= LANDLOCK_ACCESS_FS_TRUNCATE;
 

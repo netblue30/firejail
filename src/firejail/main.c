@@ -1823,8 +1823,11 @@ int main(int argc, char **argv, char **envp) {
 						errExit("asprintf");
 					free(cfg.opt_private_keep);
 					cfg.opt_private_keep = tmp;
-				} else
-					cfg.opt_private_keep = argv[i] + 14;
+				} else {
+					cfg.opt_private_keep = strdup(argv[i] + 14);
+					if (!cfg.opt_private_keep)
+						errExit("strdup");
+				}
 				arg_private_opt = 1;
 			}
 			else
@@ -1843,8 +1846,11 @@ int main(int argc, char **argv, char **envp) {
 						errExit("asprintf");
 					free(cfg.srv_private_keep);
 					cfg.srv_private_keep = tmp;
-				} else
-					cfg.srv_private_keep = argv[i] + 14;
+				} else {
+					cfg.srv_private_keep = strdup(argv[i] + 14);
+					if (!cfg.srv_private_keep)
+						errExit("strdup");
+				}
 				arg_private_srv = 1;
 			}
 			else
@@ -1863,8 +1869,11 @@ int main(int argc, char **argv, char **envp) {
 						errExit("asprintf");
 					free(cfg.bin_private_keep);
 					cfg.bin_private_keep = tmp;
-				} else
-					cfg.bin_private_keep = argv[i] + 14;
+				} else {
+					cfg.bin_private_keep = strdup(argv[i] + 14);
+					if (!cfg.bin_private_keep)
+						errExit("strdup");
+				}
 				arg_private_bin = 1;
 			}
 			else

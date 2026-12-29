@@ -1472,7 +1472,7 @@ int profile_check_line(char *ptr, int lineno, const char *fname) {
 			}
 			if (cfg.etc_private_keep) {
 				char *tmp = NULL;
-				if (asprintf(&tmp, "%s,%s", cfg.etc_private_keep, ptr + 12) < 0 )
+				if (asprintf(&tmp, "%s,%s", cfg.etc_private_keep, ptr + 12) < 0)
 					errExit("asprintf");
 				free(cfg.etc_private_keep);
 				cfg.etc_private_keep = tmp;

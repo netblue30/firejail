@@ -3750,7 +3750,7 @@ landlock-common.inc) and with a custom set of rules.
 Important notes:
 .PP
 .RS
-- Currently only Landlock ABI version 1 is supported.
+- Currently only Landlock ABI version 3 is supported.
 .PP
 - If "lsm=" is used in the kernel command line, it should contain "landlock"
 (such as "lsm=apparmor,landlock"), or else it will be disabled.

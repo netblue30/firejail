@@ -149,7 +149,7 @@ redirect_alias-profile.template - for aliasing/redirecting profiles
 .RE
 
 .SH Macros
-The following macros are expanded at the beginning of file and directory names:
+The following macros are expanded for paths:
 .RS
 ${CFG}: System configuration directory (usually /etc/firejail or
 /usr/local/etc/firejail)

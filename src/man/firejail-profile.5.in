@@ -148,6 +148,71 @@ profile.template - for regular profiles
 redirect_alias-profile.template - for aliasing/redirecting profiles
 .RE
 
+.SH Macros
+The following macros are expanded for paths:
+.RS
+${CFG}: System configuration directory (usually /etc/firejail or
+/usr/local/etc/firejail)
+.br
+
+.br
+${DESKTOP}: XDG Desktop directory
+.br
+
+.br
+${DOCUMENTS}: XDG Documents directory
+.br
+
+.br
+${DOWNLOADS}: XDG Download directory
+.br
+
+.br
+${HOME} (or ~): User home directory
+.br
+
+.br
+${MUSIC}: XDG Music directory
+.br
+
+.br
+${PATH}: Each directory in the PATH environment variable (only in blacklist,
+blacklist\-nolog, noblacklist, read\-only, read\-write, noexec, tmpfs and
+landlock commands)
+.br
+
+.br
+${PICTURES}: XDG Pictures directory
+.br
+
+.br
+${PROJECTS}: XDG Projects directory
+.br
+
+.br
+${PUBLICSHARE}: XDG Public share directory
+.br
+
+.br
+${RUNUSER}: /run/user/<UID>
+.br
+
+.br
+${TEMPLATES}: XDG Templates directory
+.br
+
+.br
+${VIDEOS}: XDG Videos directory
+.RE
+.PP
+The XDG macros follow the XDG user directories specification
+(see
+.UR https://www.freedesktop.org/wiki/Software/xdg-user-dirs/
+xdg-user-dirs
+.UE )
+and are read from ~/.config/user-dirs.dirs.
+.PP
+A macro is only expanded at the beginning of a path.
 
 .SH Scripting
 Scripting commands:
@@ -190,10 +255,7 @@ Include other.profile file.
 
 Example: "include /etc/firejail/disable-common.inc"
 
-The file name can be prefixed with a macro such as ${HOME} or ${CFG}.
-${HOME} is expanded as user home directory, and ${CFG} is expanded as
-Firejail system configuration directory - in most cases /etc/firejail or
-/usr/local/etc/firejail.
+The file name can be prefixed with a macro (see \fBMacros\fR).
 
 Example: "include ${HOME}/myprofiles/profile1" will load "~/myprofiles/profile1" file.
 
@@ -341,14 +403,6 @@ whitelist ~/.mozilla
 mkdir ~/.cache/mozilla/firefox
 .br
 whitelist ~/.cache/mozilla/firefox
-.br
-
-.br
-For files in /run/user/<PID> use ${RUNUSER} macro:
-.br
-
-.br
-mkdir ${RUNUSER}/firejail\-testing
 .TP
 \fBmkfile file
 Similar to mkdir, this command creates an empty file in user home, or /tmp, or under /run/user/<UID>

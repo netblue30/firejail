@@ -21,6 +21,7 @@ private-etc @tls-ca
 # allow D-Bus notifications
 dbus-user filter
 dbus-user.talk org.freedesktop.Notifications
+?ALLOW_TRAY: dbus-user.talk org.kde.StatusNotifierWatcher
 ignore dbus-user none
 
 join-or-start discord

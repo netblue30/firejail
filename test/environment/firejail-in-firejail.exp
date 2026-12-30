@@ -21,6 +21,38 @@ expect {
 }
 after 100
 
+send --  "firejail --debug echo -- testing\r"
+expect {
+	timeout {puts "TESTING ERROR 3\n";exit}
+	-re "\n-- testing\r"
+}
+after 100
+
+send --  "firejail --debug -- echo -- testing\r"
+expect {
+	timeout {puts "TESTING ERROR 4\n";exit}
+	"command through"
+}
+expect {
+	timeout {puts "TESTING ERROR 5\n";exit}
+	-re "\n-- testing\r"
+}
+after 100
+
+send --  "firejail -- --debug echo -- testing\r"
+expect {
+	timeout {puts "TESTING ERROR 6\n";exit}
+	"Warning: an existing sandbox was detected. --debug will run"
+}
+after 100
+
+send --  "firejail --\r"
+expect {
+	timeout {puts "TESTING ERROR 7\n";exit}
+	"Error: program name not found"
+}
+after 100
+
 send --  "exit\r"
 after 100
 

@@ -148,38 +148,61 @@ profile.template - for regular profiles
 redirect_alias-profile.template - for aliasing/redirecting profiles
 .RE
 
-
 .SH Macros
 The following macros are expanded at the beginning of file and directory names:
 .RS
-${CFG}: system configuration directory (usually /etc/firejail or
+${CFG}: System configuration directory (usually /etc/firejail or
 /usr/local/etc/firejail)
 .br
-${DESKTOP}: XDG desktop directory
+
 .br
-${DOCUMENTS}: XDG documents directory
+${DESKTOP}: XDG Desktop directory
 .br
-${DOWNLOADS}: XDG download directory
+
 .br
-${HOME} (or ~): user home directory
+${DOCUMENTS}: XDG Documents directory
 .br
-${MUSIC}: XDG music directory
+
 .br
-${PATH}: each directory in the PATH environment variable (only in blacklist,
+${DOWNLOADS}: XDG Download directory
+.br
+
+.br
+${HOME} (or ~): User home directory
+.br
+
+.br
+${MUSIC}: XDG Music directory
+.br
+
+.br
+${PATH}: Each directory in the PATH environment variable (only in blacklist,
 blacklist\-nolog, noblacklist, read\-only, read\-write, noexec, tmpfs and
 landlock commands)
 .br
-${PICTURES}: XDG pictures directory
+
 .br
-${PROJECTS}: XDG projects directory
+${PICTURES}: XDG Pictures directory
 .br
-${PUBLICSHARE}: XDG public share directory
+
+.br
+${PROJECTS}: XDG Projects directory
+.br
+
+.br
+${PUBLICSHARE}: XDG Public share directory
+.br
+
 .br
 ${RUNUSER}: /run/user/<UID>
 .br
-${TEMPLATES}: XDG templates directory
+
 .br
-${VIDEOS}: XDG videos directory
+${TEMPLATES}: XDG Templates directory
+.br
+
+.br
+${VIDEOS}: XDG Videos directory
 .RE
 .PP
 The XDG macros follow the XDG user directories specification

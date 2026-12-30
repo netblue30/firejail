@@ -10,7 +10,7 @@ match_max 100000
 send --  "firejail --debug\r"
 expect {
 	timeout {puts "TESTING ERROR 0\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
 }
 expect {
 	timeout {puts "TESTING ERROR 1\n";exit}
@@ -18,7 +18,7 @@ expect {
 }
 expect {
 	timeout {puts "TESTING ERROR 2\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
 }
 after 100
 send -- "ls -l /run/firejail/mnt/seccomp | grep -c seccomp\r"
@@ -49,11 +49,11 @@ sleep 1
 send --  "firejail --ignore=protocol --debug\r"
 expect {
 	timeout {puts "TESTING ERROR 9\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp.32 seccomp filter"
 }
 expect {
 	timeout {puts "TESTING ERROR 10\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp.32 seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
 }
 expect {
 	timeout {puts "TESTING ERROR 11\n";exit}
@@ -72,19 +72,19 @@ sleep 1
 send --  "firejail --memory-deny-write-execute --debug\r"
 expect {
 	timeout {puts "TESTING ERROR 14\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp.mdwx seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
 }
 expect {
 	timeout {puts "TESTING ERROR 15\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
-}
-expect {
-	timeout {puts "TESTING ERROR 16\n";exit}
 	"/run/firejail/mnt/seccomp/seccomp.32 seccomp filter"
 }
 expect {
+	timeout {puts "TESTING ERROR 16\n";exit}
+	"/run/firejail/mnt/seccomp/seccomp seccomp filter"
+}
+expect {
 	timeout {puts "TESTING ERROR 17\n";exit}
-	"/run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
+	"/run/firejail/mnt/seccomp/seccomp.mdwx seccomp filter"
 }
 after 100
 send -- "wc -l /run/firejail/mnt/seccomp/seccomp.list\r"

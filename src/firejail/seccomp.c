@@ -30,6 +30,7 @@ typedef struct filter_list {
 } FilterList;
 
 static FilterList *filter_list_head = NULL;
+static FilterList *filter_list_tail = NULL;
 static int err_printed = 0;
 
 char *seccomp_check_list(const char *str) {
@@ -156,13 +157,17 @@ int seccomp_load(const char *fname) {
 		fprintf(stderr, "Error: cannot allocate memory\n");
 		exit(1);
 	}
-	fl->next = filter_list_head;
+	fl->next = NULL;
 	fl->prog.len = entries;
 	fl->prog.filter = filter;
 	fl->fname = strdup(fname);
 	if (fl->fname == NULL)
 		errExit("strdup");
-	filter_list_head = fl;
+	if (filter_list_tail)
+		filter_list_tail->next = fl;
+	else
+		filter_list_head = fl;
+	filter_list_tail = fl;
 
 	if (arg_debug && access(PATH_FSEC_PRINT, X_OK) == 0) {
 		sbox_run(SBOX_USER | SBOX_CAPS_NONE | SBOX_SECCOMP, 2,

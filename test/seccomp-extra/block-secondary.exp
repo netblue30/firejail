@@ -17,12 +17,12 @@ expect {
 expect {
 	timeout {puts "TESTING ERROR 3\n";exit}
 	"Installing /run/firejail/mnt/seccomp/seccomp.32 seccomp filter" {puts "TESTING ERROR 4\n";exit}
-	"Installing /run/firejail/mnt/seccomp/seccomp seccomp filter"
+	"Installing /run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
 }
 expect {
 	timeout {puts "TESTING ERROR 5\n";exit}
 	"Installing /run/firejail/mnt/seccomp/seccomp.32 seccomp filter" {puts "TESTING ERROR 6\n";exit}
-	"Installing /run/firejail/mnt/seccomp/seccomp.protocol seccomp filter"
+	"Installing /run/firejail/mnt/seccomp/seccomp seccomp filter"
 }
 after 500
 

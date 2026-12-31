@@ -1,0 +1,1 @@
+env FIREJAIL_INCLUDE_CWD_TEST=loaded

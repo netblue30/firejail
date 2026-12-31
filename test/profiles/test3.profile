@@ -1,1 +1,1 @@
-include test3.profile
+include ./test3.profile

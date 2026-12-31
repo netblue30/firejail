@@ -1900,10 +1900,11 @@ void profile_read(const char *fname) {
 			if (*ptr2 == '\0') {
 				int rv = profile_find_firejail(newprofile, 0); // returns 1 if a profile was found in sysconfig directory
 				if (!rv) {
-					// maybe this is a file in the local working directory?
-					// it will stop the sandbox if not!
-					// Note: if the file ends in .local it will not stop the program
-					profile_read(newprofile);
+					char *path;
+					if (asprintf(&path, "%s/%s", SYSCONFDIR, newprofile) == -1)
+						errExit("asprintf");
+					profile_read(path);
+					free(path);
 				}
 			}
 			else {

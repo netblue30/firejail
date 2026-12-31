@@ -14,7 +14,7 @@ expect {
 }
 expect {
 	timeout {puts "TESTING ERROR 1\n";exit}
-	"Reading profile test.profile"
+	"Reading profile ./test.profile"
 }
 expect {
 	timeout {puts "TESTING ERROR 2\n";exit}

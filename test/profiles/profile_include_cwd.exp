@@ -1,0 +1,32 @@
+#!/usr/bin/expect -f
+# This file is part of Firejail project
+# Copyright (C) 2014-2026 Firejail Authors
+# License GPL v2
+
+set timeout 10
+spawn $env(SHELL)
+match_max 100000
+
+send -- "unset FIREJAIL_INCLUDE_CWD_TEST; firejail --quiet --profile=./include-cwd.profile /bin/sh -c 'test -z \"\${FIREJAIL_INCLUDE_CWD_TEST-}\"'; echo ret \$?\r"
+expect {
+	timeout {puts "TESTING ERROR 1\n";exit}
+	-re {\r\nret 0\r\n} {puts "OK\n"}
+	-re {\r\nret [1-9][0-9]*\r\n} {puts "TESTING ERROR 1.1\n";exit}
+}
+after 100
+
+# A missing required include must still stop sandbox setup.
+send -- "firejail --quiet --profile=./include-missing.profile /bin/true; echo ret \$?\r"
+expect {
+	timeout {puts "TESTING ERROR 2\n";exit}
+	"cannot access profile file" {puts "OK\n"}
+}
+expect {
+	timeout {puts "TESTING ERROR 3\n";exit}
+	-re {\r\nret 0\r\n} {puts "TESTING ERROR 3.1\n";exit}
+	-re {\r\nret [1-9][0-9]*\r\n} {puts "OK\n"}
+}
+after 100
+
+send -- "exit\r"
+puts "\nall done\n"

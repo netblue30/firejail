@@ -28,6 +28,9 @@ echo "TESTING: profile syntax (test/profiles/profile_syntax.exp)"
 echo "TESTING: profile syntax 2 (test/profiles/profile_syntax2.exp)"
 ./profile_syntax2.exp
 
+echo "TESTING: profile include cwd (test/profiles/profile_include_cwd.exp)"
+./profile_include_cwd.exp
+
 echo "TESTING: profile ignore command (test/profiles/profile_ignore.exp)"
 ./profile_ignore.exp
 

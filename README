@@ -1422,6 +1422,8 @@ Tom Hense (https://github.com/tomhense)
 	- new profile: neovide (#7348)
 	- new profile: zeditor (#7347)
 	- new profile: codex (#7349)
+	- feature: add `${PWD}` macro for the current working directory (#5713
+	  #7346)
 Tom Mellor (https://github.com/kalegrill)
 	- mupen64plus profile
 Tomasz Jan Góralczyk (https://github.com/tjg)

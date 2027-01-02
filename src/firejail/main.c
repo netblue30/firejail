@@ -275,6 +275,11 @@ static void init_cfg(int argc, char **argv) {
 	cfg.cwd = getcwd(NULL, 0);
 	if (!cfg.cwd && errno != ENOENT)
 		errExit("getcwd");
+	if (cfg.cwd) {
+		cfg.orig_cwd = strdup(cfg.cwd);
+		if (!cfg.orig_cwd)
+			errExit("strdup");
+	}
 
 	// build home directory name
 	if (pw->pw_dir == NULL) {

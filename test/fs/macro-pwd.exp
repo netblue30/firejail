@@ -90,4 +90,38 @@ expect {
 }
 after 100
 
+# Glob characters in the value of ${PWD} must be matched literally.
+set globdir "$env(HOME)/_firejail_test_pwd_\[glob\]"
+# Matches $globdir if it is used as a pattern.
+set sibling "$env(HOME)/_firejail_test_pwd_g"
+
+proc check_glob {id profile file expected unexpected} {
+	global testdir
+	send -- "firejail --profile=$testdir/macro-pwd-glob-$profile.profile cat '$file'; echo ret \$?\r"
+	expect {
+		timeout {puts "TESTING ERROR $id\n";exit}
+		-re "Child process initialized in \[0-9\]+.\[0-9\]+ ms"
+	}
+	expect {
+		timeout {puts "TESTING ERROR $id.1\n";exit}
+		$unexpected {puts "TESTING ERROR $id.2\n";exit}
+		$expected
+	}
+	expect {
+		timeout {puts "TESTING ERROR $id.3\n";exit}
+		-re {ret [0-9]+}
+	}
+	after 100
+}
+
+send -- "cd '$globdir'\r"
+after 100
+
+check_glob 6 blacklist "$globdir/file" "Permission denied" "test data"
+check_glob 7 blacklist "$globdir/a.txt" "Permission denied" "test data"
+check_glob 8 blacklist "$sibling/file" "test data" "Permission denied"
+check_glob 9 noblacklist "$globdir/file" "test data" "Permission denied"
+check_glob 10 whitelist "$globdir/a.txt" "test data" "No such file or directory"
+check_glob 11 whitelist "$sibling/a.txt" "No such file or directory" "test data"
+
 puts "\nall done\n"

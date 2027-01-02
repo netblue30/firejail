@@ -1072,13 +1072,17 @@ int main(int argc, char **argv, char **envp) {
 	// start the application in a /bin/bash shell.
 	// This is supposed to take care of firejail symlinks
 	// in /usr/local/bin
-	EUID_ROOT();
-	int rv = check_kernel_procs();
-	EUID_USER();
-	if (rv == 0) {
-		// start the program directly without sandboxing
-		run_no_sandbox(argc, argv);
-		__builtin_unreachable();
+	// A container (LXC, Docker etc.) has no kernel processes either, but
+	// it is not a firejail sandbox: start a regular sandbox there.
+	if (check_namespace_virt() == 0) {
+		EUID_ROOT();
+		int rv = check_kernel_procs();
+		EUID_USER();
+		if (rv == 0) {
+			// start the program directly without sandboxing
+			run_no_sandbox(argc, argv);
+			__builtin_unreachable();
+		}
 	}
 
 	// profile builder
@@ -1796,10 +1800,16 @@ int main(int argc, char **argv, char **envp) {
 					exit(1);
 				}
 				if (cfg.etc_private_keep) {
-					if ( asprintf(&cfg.etc_private_keep, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0 )
+					char *tmp = NULL;
+					if (asprintf(&tmp, "%s,%s", cfg.etc_private_keep, argv[i] + 14) < 0)
 						errExit("asprintf");
-				} else
-					cfg.etc_private_keep = argv[i] + 14;
+					free(cfg.etc_private_keep);
+					cfg.etc_private_keep = tmp;
+				} else {
+					cfg.etc_private_keep = strdup(argv[i] + 14);
+					if (!cfg.etc_private_keep)
+						errExit("strdup");
+				}
 				arg_private_etc = 1;
 			}
 			else
@@ -1813,10 +1823,16 @@ int main(int argc, char **argv, char **envp) {
 					exit(1);
 				}
 				if (cfg.opt_private_keep) {
-					if ( asprintf(&cfg.opt_private_keep, "%s,%s", cfg.opt_private_keep, argv[i] + 14) < 0 )
+					char *tmp = NULL;
+					if (asprintf(&tmp, "%s,%s", cfg.opt_private_keep, argv[i] + 14) < 0)
 						errExit("asprintf");
-				} else
-					cfg.opt_private_keep = argv[i] + 14;
+					free(cfg.opt_private_keep);
+					cfg.opt_private_keep = tmp;
+				} else {
+					cfg.opt_private_keep = strdup(argv[i] + 14);
+					if (!cfg.opt_private_keep)
+						errExit("strdup");
+				}
 				arg_private_opt = 1;
 			}
 			else
@@ -1830,10 +1846,16 @@ int main(int argc, char **argv, char **envp) {
 					exit(1);
 				}
 				if (cfg.srv_private_keep) {
-					if ( asprintf(&cfg.srv_private_keep, "%s,%s", cfg.srv_private_keep, argv[i] + 14) < 0 )
+					char *tmp = NULL;
+					if (asprintf(&tmp, "%s,%s", cfg.srv_private_keep, argv[i] + 14) < 0)
 						errExit("asprintf");
-				} else
-					cfg.srv_private_keep = argv[i] + 14;
+					free(cfg.srv_private_keep);
+					cfg.srv_private_keep = tmp;
+				} else {
+					cfg.srv_private_keep = strdup(argv[i] + 14);
+					if (!cfg.srv_private_keep)
+						errExit("strdup");
+				}
 				arg_private_srv = 1;
 			}
 			else
@@ -1847,10 +1869,16 @@ int main(int argc, char **argv, char **envp) {
 					exit(1);
 				}
 				if (cfg.bin_private_keep) {
-					if ( asprintf(&cfg.bin_private_keep, "%s,%s", cfg.bin_private_keep, argv[i] + 14) < 0 )
+					char *tmp = NULL;
+					if (asprintf(&tmp, "%s,%s", cfg.bin_private_keep, argv[i] + 14) < 0)
 						errExit("asprintf");
-				} else
-					cfg.bin_private_keep = argv[i] + 14;
+					free(cfg.bin_private_keep);
+					cfg.bin_private_keep = tmp;
+				} else {
+					cfg.bin_private_keep = strdup(argv[i] + 14);
+					if (!cfg.bin_private_keep)
+						errExit("strdup");
+				}
 				arg_private_bin = 1;
 			}
 			else

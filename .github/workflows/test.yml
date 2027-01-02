@@ -73,10 +73,10 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
+        gcc-14 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-14
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux --enable-chroot
         || (cat config.log; exit 1)
@@ -127,10 +127,10 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
+        gcc-14 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-14
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
@@ -173,10 +173,10 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
+        gcc-14 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-14
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
@@ -221,10 +221,10 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
+        gcc-14 libapparmor-dev libselinux1-dev expect xzdec bridge-utils bubblewrap
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-14
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)
@@ -272,11 +272,11 @@ jobs:
     - name: install dependencies
       run: >
         sudo apt-get install -qy
-        gcc-12 libapparmor-dev libselinux1-dev expect xzdec whois bubblewrap
+        gcc-14 libapparmor-dev libselinux1-dev expect xzdec whois bubblewrap
         bridge-utils
     - name: configure
       run: >
-        ./configure CC=gcc-12
+        ./configure CC=gcc-14
         --prefix=/usr --enable-fatal-warnings --enable-analyzer
         --enable-apparmor --enable-selinux
         || (cat config.log; exit 1)

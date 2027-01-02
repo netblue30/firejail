@@ -264,6 +264,7 @@ blacklist ${HOME}/.cache/yandex-browser-beta
 blacklist ${HOME}/.cache/youtube-dl
 blacklist ${HOME}/.cache/youtube-viewer
 blacklist ${HOME}/.cache/yt-dlp
+blacklist ${HOME}/.cache/zed
 blacklist ${HOME}/.cache/zim
 blacklist ${HOME}/.cachy
 blacklist ${HOME}/.cargo
@@ -273,6 +274,7 @@ blacklist ${HOME}/.claws-mail
 blacklist ${HOME}/.clion*
 blacklist ${HOME}/.cliqz
 blacklist ${HOME}/.clonk
+blacklist ${HOME}/.codex
 blacklist ${HOME}/.config/0ad
 blacklist ${HOME}/.config/1Password
 blacklist ${HOME}/.config/2048-qt
@@ -614,6 +616,7 @@ blacklist ${HOME}/.config/nemo
 blacklist ${HOME}/.config/neochat.notifyrc
 blacklist ${HOME}/.config/neochatrc
 blacklist ${HOME}/.config/neomutt
+blacklist ${HOME}/.config/neovide
 blacklist ${HOME}/.config/netsurf
 blacklist ${HOME}/.config/newsbeuter
 blacklist ${HOME}/.config/newsboat
@@ -750,6 +753,7 @@ blacklist ${HOME}/.config/youtubemusic-nativefier-040164
 blacklist ${HOME}/.config/yt-dlp
 blacklist ${HOME}/.config/yt-dlp.conf
 blacklist ${HOME}/.config/zathura
+blacklist ${HOME}/.config/zed
 blacklist ${HOME}/.config/zim
 blacklist ${HOME}/.config/zoom.conf
 blacklist ${HOME}/.config/zoomus.conf
@@ -1080,6 +1084,7 @@ blacklist ${HOME}/.local/share/nautilus
 blacklist ${HOME}/.local/share/nautilus-python
 blacklist ${HOME}/.local/share/nemo
 blacklist ${HOME}/.local/share/nemo-python
+blacklist ${HOME}/.local/share/neovide
 blacklist ${HOME}/.local/share/news-flash
 blacklist ${HOME}/.local/share/newsbeuter
 blacklist ${HOME}/.local/share/newsboat
@@ -1140,6 +1145,7 @@ blacklist ${HOME}/.local/share/wormux
 blacklist ${HOME}/.local/share/xplayer
 blacklist ${HOME}/.local/share/xreader
 blacklist ${HOME}/.local/share/zathura
+blacklist ${HOME}/.local/share/zed
 blacklist ${HOME}/.local/state/ani-cli
 blacklist ${HOME}/.local/state/audacity
 blacklist ${HOME}/.local/state/keepassxc
@@ -1301,6 +1307,7 @@ blacklist ${HOME}/.zoom
 blacklist ${HOME}/Applications # used for storing AppImages
 blacklist ${HOME}/Arduino
 blacklist ${HOME}/Monero/wallets
+blacklist ${HOME}/Nano
 blacklist ${HOME}/Nextcloud
 blacklist ${HOME}/Nextcloud/Notes
 blacklist ${HOME}/Postman
